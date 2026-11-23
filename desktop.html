@@ -55,8 +55,8 @@ input::placeholder{color:var(--faint)}
     </sc-for>
   </div>
   <div style="display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.08)">
-    <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff">JR</div>
-    <div style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#fff">Jasur Rahimov</span><span style="font-size:12px;color:var(--side-muted)">{{ t.roleOwner }}</span></div>
+    <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff">ZR</div>
+    <div style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#fff">Zokir Rahimov</span><span style="font-size:12px;color:var(--side-muted)">{{ t.roleOwner }}</span></div>
   </div>
 </aside>
 </sc-if>
@@ -608,6 +608,35 @@ input::placeholder{color:var(--faint)}
     </div>
   </sc-if>
 
+  <!-- STAFF -->
+  <sc-if value="{{ isStaff }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <sc-for list="{{ staffKpis }}" as="k" hint-placeholder-count="3">
+        <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;flex:1 1 140px;padding:14px 18px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:var(--muted)">{{ k.label }}</span><span style="font-size:18px;font-weight:700;letter-spacing:-.01em;white-space:nowrap">{{ k.v }}</span></div>
+      </sc-for>
+    </div>
+    <div style="display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;align-self:flex-start;flex-wrap:wrap">
+      <sc-for list="{{ stChips }}" as="c" hint-placeholder-count="4">
+        <button onClick="{{ c.onClick }}" style="height:32px;padding:0 12px;border:0;border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.sh }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden">
+      <sc-for list="{{ staff }}" as="e" hint-placeholder-count="10">
+        <div onClick="{{ e.onClick }}" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 20px;border-top:1px solid var(--line);cursor:pointer" style-hover="background:var(--surface2)">
+          <div style="flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:12px">
+            <div style="width:38px;height:38px;flex:none;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:650;color:var(--muted)">{{ e.initials }}</div>
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:650">{{ e.name }}</span><span style="font-size:12px;color:var(--muted)">{{ e.role }}</span></div>
+          </div>
+          <span style="flex:0 0 130px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><span style="width:8px;height:8px;border-radius:3px;background:{{ e.bizColor }}"></span>{{ e.biz }}</span>
+          <div style="flex:0 0 150px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto">
+            <span style="font-size:14px;font-weight:650">{{ e.sal }}</span>
+            <span style="font-size:11px;color:var(--muted)">{{ e.salNote }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
   <!-- SETTINGS -->
   <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
@@ -867,7 +896,7 @@ input::placeholder{color:var(--faint)}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ru&quot;,&quot;uz&quot;,&quot;en&quot;],&quot;default&quot;:&quot;ru&quot;,&quot;tsType&quot;:&quot;'ru'|'uz'|'en'&quot;,&quot;label&quot;:&quot;Language&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'mobile'&quot;,&quot;label&quot;:&quot;Viewport&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;emerald&quot;,&quot;navy&quot;],&quot;default&quot;:&quot;emerald&quot;,&quot;tsType&quot;:&quot;'emerald'|'navy'&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ru&quot;,&quot;uz&quot;,&quot;en&quot;],&quot;default&quot;:&quot;uz&quot;,&quot;tsType&quot;:&quot;'ru'|'uz'|'en'&quot;,&quot;label&quot;:&quot;Language&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'mobile'&quot;,&quot;label&quot;:&quot;Viewport&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;emerald&quot;,&quot;navy&quot;],&quot;default&quot;:&quot;emerald&quot;,&quot;tsType&quot;:&quot;'emerald'|'navy'&quot;}}">
 const TODAY='2026-11-23', NB='\u00A0';
 const sp=n=>Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,NB);
 const D=s=>new Date(s+'T12:00:00');
@@ -876,8 +905,8 @@ const hc=h=>'oklch(0.62 0.12 '+h+')';
 const ini=n=>n.replace(/LLC|Supplies/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const S={
-n_dash:['Dashboard','Главная','Bosh sahifa'],n_in:['Income','Доходы','Daromadlar'],n_out:['Expenses','Расходы','Xarajatlar'],n_debts:['Debts','Долги','Qarzlar'],n_accounts:['Accounts','Счета','Hisoblar'],n_contacts:['Contacts','Контакты','Kontaktlar'],n_reports:['Reports','Отчёты','Hisobotlar'],n_settings:['Settings','Настройки','Sozlamalar'],
-greeting:['Good morning, Jasur','Доброе утро, Жасур','Xayrli tong, Jasur'],accountsTitle:['Accounts and wallets','Счета и кошельки','Hisoblar va hamyonlar'],todayLong:['Monday, 23 November 2026','Понедельник, 23 ноября 2026','Dushanba, 23-noyabr, 2026'],debtsSub:['Track money lent and borrowed','Учёт выданных и взятых в долг денег','Berilgan va olingan qarzlar hisobi'],allBiz:['All businesses','Все бизнесы','Barcha bizneslar'],businesses:['Businesses','Бизнесы','Bizneslar'],roleOwner:['Owner','Владелец','Egasi'],newEntry:['New entry','Новая запись','Yangi yozuv'],
+n_dash:['Dashboard','Главная','Bosh sahifa'],n_in:['Income','Доходы','Daromadlar'],n_out:['Expenses','Расходы','Xarajatlar'],n_debts:['Debts','Долги','Qarzlar'],n_accounts:['Accounts','Счета','Hisoblar'],n_contacts:['Contacts','Контакты','Kontaktlar'],n_staff:['Employees','Сотрудники','Ishchilar'],staffCount:['Employees','Сотрудников','Ishchilar soni'],staffPayroll:['Monthly payroll','Фонд зарплаты в месяц','Oylik ish haqi fondi'],staffAvg:['Average salary','Средняя зарплата','O‘rtacha maosh'],staffPay:['Pay salary','Выплатить зарплату','Maosh to‘lash'],n_reports:['Reports','Отчёты','Hisobotlar'],n_settings:['Settings','Настройки','Sozlamalar'],
+greeting:['Good morning, Zokir','Доброе утро, Зокир','Xayrli tong, Zokir'],accountsTitle:['Accounts and wallets','Счета и кошельки','Hisoblar va hamyonlar'],todayLong:['Monday, 23 November 2026','Понедельник, 23 ноября 2026','Dushanba, 23-noyabr, 2026'],debtsSub:['Track money lent and borrowed','Учёт выданных и взятых в долг денег','Berilgan va olingan qarzlar hisobi'],allBiz:['All businesses','Все бизнесы','Barcha bizneslar'],businesses:['Businesses','Бизнесы','Bizneslar'],roleOwner:['Owner','Владелец','Egasi'],newEntry:['New entry','Новая запись','Yangi yozuv'],
 totalBalance:['Total balance · {n} accounts','Общий баланс · счетов: {n}','Umumiy balans · {n} ta hisob'],cashU:['Cash (UZS)','Наличные (UZS)','Naqd (UZS)'],bankU:['Bank & cards (UZS)','Банк и карты (UZS)','Bank va kartalar (UZS)'],heldUsd:['Held in USD','В долларах','Dollarda'],rate:['Rate','Курс','Kurs'],
 netProfitMonth:['Net profit · November','Чистая прибыль · ноябрь','Sof foyda · noyabr'],vsOct:['vs Oct','к окт.','okt.ga nisbatan'],profitMargin:['Profit margin','Рентабельность','Rentabellik'],october:['October','Октябрь','Oktabr'],
 incomeMonth:['Income this month','Доходы за месяц','Shu oy daromadi'],expMonth:['Expenses this month','Расходы за месяц','Shu oy xarajati'],vsOctober:['vs October','к октябрю','oktabrga nisbatan'],vsOctLower:['vs October · lower','к октябрю · меньше','oktabrga nisbatan · kamroq'],owedToMe:['Owed to me','Мне должны','Menga qarzdorlar'],iOwe:['I owe','Я должен','Mening qarzlarim'],overdueV:['Overdue {v}','Просрочено {v}','Muddati o‘tgan {v}'],debtors:['{n} debtors','Должников: {n}','{n} ta qarzdor'],creditors:['{n} creditors','Кредиторов: {n}','{n} ta kreditor'],
@@ -914,39 +943,39 @@ more:['More','Ещё','Yana'],home:['Home','Главная','Asosiy'],wallets:['
 t_debtRec:['Debt recorded · {v}','Долг записан · {v}','Qarz yozildi · {v}'],t_incSaved:['Income of {v} saved to {a}','Доход {v} зачислен: {a}','{v} daromad saqlandi: {a}'],t_expSaved:['Expense of {v} saved from {a}','Расход {v} списан: {a}','{v} xarajat saqlandi: {a}'],t_exchanged:['Exchanged {a} → {b}','Обмен выполнен: {a} → {b}','Ayirboshlandi: {a} → {b}'],t_transferred:['Transferred {v} to {a}','Переведено {v} на {a}','{v} o‘tkazildi: {a}'],t_payRec:['Payment of {v} recorded','Платёж {v} записан','{v} to‘lov yozildi'],t_settled:[' — debt settled',' — долг погашен',' — qarz yopildi'],t_markedPaid:['{n} marked as paid','{n}: отмечено как оплачено','{n} to‘langan deb belgilandi'],t_reminder:['Reminder sent to {n} · {p}','Напоминание отправлено: {n} · {p}','Eslatma yuborildi: {n} · {p}'],
 c_sales:['Sales','Продажи','Savdo'],c_services:['Services','Услуги','Xizmatlar'],c_rent:['Rent','Аренда','Ijara'],c_other:['Other','Прочее','Boshqa'],c_salaries:['Salaries','Зарплаты','Maoshlar'],c_purchases:['Purchases','Закупки','Xaridlar'],c_taxes:['Taxes','Налоги','Soliqlar'],c_utilities:['Utilities','Коммунальные','Kommunal'],c_transport:['Transport','Транспорт','Transport'],c_marketing:['Marketing','Маркетинг','Marketing']};
 const TT={
-'Daily sales — Moda Butik':['Дневная выручка — Moda Butik','Kunlik savdo — Moda Butik'],'Fabric & stock — Orient Textile':['Ткань и товар — Orient Textile','Mato va tovar — Orient Textile'],'Café revenue':['Выручка кафе','Kafe tushumi'],'Wholesale order — Dilnoza Trade LLC':['Оптовый заказ — Dilnoza Trade LLC','Ulgurji buyurtma — Dilnoza Trade LLC'],'Coffee beans & milk':['Кофе и молоко','Qahva donlari va sut'],'Card sales — Moda Butik':['Продажи по карте — Moda Butik','Karta orqali savdo — Moda Butik'],'Delivery fuel':['Топливо для доставки','Yetkazib berish uchun yoqilg‘i'],'Storage rental — Orient Textile':['Аренда склада — Orient Textile','Ombor ijarasi — Orient Textile'],'Instagram ads':['Реклама в Instagram','Instagram reklamasi'],'Catering — corporate lunch':['Кейтеринг — корпоративный обед','Keytering — korporativ tushlik'],'Online order payout':['Выплата за онлайн-заказы','Onlayn buyurtmalar to‘lovi'],'Packaging supplies':['Упаковочные материалы','Qadoqlash materiallari'],'Hangers & display racks':['Вешалки и стойки','Ilgichlar va vitrinalar'],'Wholesale — Aziz Karimov':['Опт — Aziz Karimov','Ulgurji — Aziz Karimov'],'Electricity — warehouse':['Электричество — склад','Elektr energiyasi — ombor'],'Quarterly VAT':['НДС за квартал','Choraklik QQS'],'Tailoring & alterations':['Пошив и подгонка','Tikish va moslashtirish'],'Salary advances — café staff':['Аванс — персонал кафе','Avans — kafe xodimlari'],'Kiosk sublease':['Субаренда киоска','Kiosk subijarasi'],'Used equipment resale':['Продажа б/у оборудования','Ishlatilgan uskunalar sotuvi'],'Gas & water':['Газ и вода','Gaz va suv'],'Internet & POS fees':['Интернет и POS-терминал','Internet va POS to‘lovlari'],'Shop rent — Chilonzor':['Аренда магазина — Чиланзар','Do‘kon ijarasi — Chilonzor'],'Taxi & courier':['Такси и курьер','Taksi va kuryer'],'Warehouse rent':['Аренда склада','Ombor ijarasi'],'Wholesale order — Malika Yusupova':['Оптовый заказ — Malika Yusupova','Ulgurji buyurtma — Malika Yusupova'],'Salaries — October':['Зарплаты — октябрь','Maoshlar — oktabr'],'Electricity — Bodom Café':['Электричество — Bodom Café','Elektr energiyasi — Bodom Café'],'Salaries — all staff':['Зарплаты — весь персонал','Maoshlar — barcha xodimlar'],
+'Daily sales — Cosmos':['Дневная выручка — Cosmos','Kunlik savdo — Cosmos'],'Fabric & stock — Orient Textile':['Ткань и товар — Orient Textile','Mato va tovar — Orient Textile'],'Café revenue':['Выручка кафе','Kafe tushumi'],'Wholesale order — Dilnoza Trade LLC':['Оптовый заказ — Dilnoza Trade LLC','Ulgurji buyurtma — Dilnoza Trade LLC'],'Coffee beans & milk':['Кофе и молоко','Qahva donlari va sut'],'Card sales — Cosmos':['Продажи по карте — Cosmos','Karta orqali savdo — Cosmos'],'Delivery fuel':['Топливо для доставки','Yetkazib berish uchun yoqilg‘i'],'Storage rental — Orient Textile':['Аренда склада — Orient Textile','Ombor ijarasi — Orient Textile'],'Instagram ads':['Реклама в Instagram','Instagram reklamasi'],'Catering — corporate lunch':['Кейтеринг — корпоративный обед','Keytering — korporativ tushlik'],'Online order payout':['Выплата за онлайн-заказы','Onlayn buyurtmalar to‘lovi'],'Packaging supplies':['Упаковочные материалы','Qadoqlash materiallari'],'Hangers & display racks':['Вешалки и стойки','Ilgichlar va vitrinalar'],'Wholesale — Aziz Karimov':['Опт — Aziz Karimov','Ulgurji — Aziz Karimov'],'Electricity — warehouse':['Электричество — склад','Elektr energiyasi — ombor'],'Quarterly VAT':['НДС за квартал','Choraklik QQS'],'Tailoring & alterations':['Пошив и подгонка','Tikish va moslashtirish'],'Salary advances — café staff':['Аванс — персонал кафе','Avans — kafe xodimlari'],'Kiosk sublease':['Субаренда киоска','Kiosk subijarasi'],'Used equipment resale':['Продажа б/у оборудования','Ishlatilgan uskunalar sotuvi'],'Gas & water':['Газ и вода','Gaz va suv'],'Internet & POS fees':['Интернет и POS-терминал','Internet va POS to‘lovlari'],'Shop rent — Chilonzor':['Аренда магазина — Чиланзар','Do‘kon ijarasi — Chilonzor'],'Taxi & courier':['Такси и курьер','Taksi va kuryer'],'Warehouse rent':['Аренда склада','Ombor ijarasi'],'Wholesale order — Malika Yusupova':['Оптовый заказ — Malika Yusupova','Ulgurji buyurtma — Malika Yusupova'],'Salaries — October':['Зарплаты — октябрь','Maoshlar — oktabr'],'Electricity — Milliy':['Электричество — Milliy','Elektr energiyasi — Milliy'],'Salaries — all staff':['Зарплаты — весь персонал','Maoshlar — barcha xodimlar'],
 'Wholesale consignment — winter stock':['Оптовая партия — зимний товар','Ulgurji partiya — qishki tovar'],'Goods on credit — jackets and coats':['Товар в долг — куртки и пальто','Nasiyaga tovar — kurtka va paltolar'],'Catering for family event':['Кейтеринг на семейное торжество','Oilaviy tadbir uchun keytering'],'Wholesale order balance':['Остаток по оптовому заказу','Ulgurji buyurtma qoldig‘i'],'Short-term loan':['Краткосрочный займ','Qisqa muddatli qarz'],'Fabric delivery, invoice #OT-2214':['Поставка ткани, счёт №OT-2214','Mato yetkazib berish, hisob-faktura №OT-2214'],'Loan for café equipment':['Займ на оборудование кафе','Kafe uskunalari uchun qarz'],'Bread and pastry deliveries — October':['Поставки хлеба и выпечки — октябрь','Non va pishiriqlar yetkazib berish — oktabr'],'Short-term loan for stock purchase':['Займ на закупку товара','Tovar xaridi uchun qarz'],'Packaging materials':['Упаковочные материалы','Qadoqlash materiallari'],'Bank transfer':['Банковский перевод','Bank o‘tkazmasi'],'Cash':['Наличными','Naqd pul'],'Marked as paid':['Отмечено как оплачено','To‘langan deb belgilandi'],
 'Main cash register':['Основная касса','Asosiy kassa'],'Café cash box':['Касса кафе','Kafe kassasi'],'Kapitalbank current account':['Расчётный счёт Kapitalbank','Kapitalbank hisob raqami'],'Uzcard business card':['Бизнес-карта Uzcard','Uzcard biznes kartasi'],'USD cash safe':['Сейф с долларами','Dollar seyfi'],'All businesses':['Все бизнесы','Barcha bizneslar'],
 'Clothing shop · Chilonzor':['Магазин одежды · Чиланзар','Kiyim do‘koni · Chilonzor'],'Wholesale storage · Sergeli':['Оптовый склад · Сергели','Ulgurji ombor · Sergeli'],'Café · Yunusobod':['Кафе · Юнусабад','Kafe · Yunusobod'],
-'Full access · all businesses':['Полный доступ · все бизнесы','To‘liq kirish · barcha bizneslar'],'Entries, debts & reports · no settings':['Записи, долги и отчёты · без настроек','Yozuvlar, qarzlar va hisobotlar · sozlamalarsiz'],'Bodom Café only · add income & expenses':['Только Bodom Café · доходы и расходы','Faqat Bodom Café · daromad va xarajat kiritish']};
+'Full access · all businesses':['Полный доступ · все бизнесы','To‘liq kirish · barcha bizneslar'],'Entries, debts & reports · no settings':['Записи, долги и отчёты · без настроек','Yozuvlar, qarzlar va hisobotlar · sozlamalarsiz'],'Milliy only · add income & expenses':['Только Milliy · доходы и расходы','Faqat Milliy · daromad va xarajat kiritish']};
 const MONS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ru:['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],uz:['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek']};
 const WDS={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ru:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],uz:['Ya','Du','Se','Ch','Pa','Ju','Sh']};
-let LG='ru',LI=1;
+let LG='uz',LI=2;
 const tt=k=>(S[k]||[k,k,k])[LI];
 const fm=(k,o)=>tt(k).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
 const tx=s=>LI===0||!TT[s]?s:TT[s][LI-1];
 const dShort=s=>{const x=D(s);return x.getDate()+' '+MONS[LG][x.getMonth()]};
 const dLong=s=>{const x=D(s);return x.getDate()+' '+MONS[LG][x.getMonth()]+' '+x.getFullYear()};
-const BIZ={moda:{name:'Moda Butik',sub:'Clothing shop · Chilonzor',hue:160},ombor:{name:'Sergeli Warehouse',sub:'Wholesale storage · Sergeli',hue:250},cafe:{name:'Bodom Café',sub:'Café · Yunusobod',hue:60}};
+const BIZ={moda:{name:'Cosmos',sub:'Clothing shop · Chilonzor',hue:160},ombor:{name:'Abramov',sub:'Wholesale storage · Sergeli',hue:250},cafe:{name:'Milliy',sub:'Café · Yunusobod',hue:60}};
 const CATS={in:['sales','services','rent','other'],out:['rent','salaries','purchases','taxes','utilities','transport','marketing','other']};
 const catName=k=>tt('c_'+k);
 const CH={salaries:160,purchases:250,rent:70,taxes:300,utilities:200,transport:30,marketing:350,other:110,sales:160,services:250};
 const KIND_ICON={Cash:'payments',Bank:'account_balance',Card:'credit_card'};
 const ACCS=[
- {id:'cash1',name:'Main cash register',kind:'Cash',biz:'Moda Butik',cur:'UZS',bal:18450000,num:''},
- {id:'cafecash',name:'Café cash box',kind:'Cash',biz:'Bodom Café',cur:'UZS',bal:4320000,num:''},
+ {id:'cash1',name:'Main cash register',kind:'Cash',biz:'Cosmos',cur:'UZS',bal:18450000,num:''},
+ {id:'cafecash',name:'Café cash box',kind:'Cash',biz:'Milliy',cur:'UZS',bal:4320000,num:''},
  {id:'bank',name:'Kapitalbank current account',kind:'Bank',biz:'All businesses',cur:'UZS',bal:64780000,num:'•••• 4021'},
- {id:'uzcard',name:'Uzcard business card',kind:'Card',biz:'Moda Butik',cur:'UZS',bal:9150000,num:'•••• 7714'},
- {id:'usdcash',name:'USD cash safe',kind:'Cash',biz:'Sergeli Warehouse',cur:'USD',bal:6200,num:''},
+ {id:'uzcard',name:'Uzcard business card',kind:'Card',biz:'Cosmos',cur:'UZS',bal:9150000,num:'•••• 7714'},
+ {id:'usdcash',name:'USD cash safe',kind:'Cash',biz:'Abramov',cur:'USD',bal:6200,num:''},
  {id:'visa',name:'Hamkorbank Visa',kind:'Card',biz:'All businesses',cur:'USD',bal:2840,num:'•••• 3390'}];
 const T=(id,type,date,title,cat,biz,acc,amt,cur,att)=>({id,type,date,title,cat,biz,acc,amt,cur:cur||'UZS',att:!!att});
 const TXS=[
- T('t1','in','2026-11-23','Daily sales — Moda Butik','sales','moda','cash1',6840000,0,1),
+ T('t1','in','2026-11-23','Daily sales — Cosmos','sales','moda','cash1',6840000,0,1),
  T('t2','out','2026-11-23','Fabric & stock — Orient Textile','purchases','moda','bank',12400000,0,1),
  T('t3','in','2026-11-23','Café revenue','sales','cafe','cafecash',2150000),
  T('t4','in','2026-11-22','Wholesale order — Dilnoza Trade LLC','sales','ombor','bank',18600000,0,1),
  T('t5','out','2026-11-22','Coffee beans & milk','purchases','cafe','cafecash',1860000,0,1),
- T('t6','in','2026-11-22','Card sales — Moda Butik','sales','moda','uzcard',4920000),
+ T('t6','in','2026-11-22','Card sales — Cosmos','sales','moda','uzcard',4920000),
  T('t7','out','2026-11-22','Delivery fuel','transport','ombor','cash1',420000),
  T('t8','in','2026-11-21','Storage rental — Orient Textile','rent','ombor','bank',5500000),
  T('t9','out','2026-11-21','Instagram ads','marketing','moda','uzcard',950000),
@@ -954,7 +983,7 @@ const TXS=[
  T('t11','in','2026-11-20','Online order payout','sales','moda','visa',640,'USD'),
  T('t12','out','2026-11-20','Packaging supplies','purchases','cafe','cafecash',640000),
  T('t13','out','2026-11-20','Hangers & display racks','purchases','moda','visa',380,'USD',1),
- T('t14','in','2026-11-20','Daily sales — Moda Butik','sales','moda','cash1',5310000),
+ T('t14','in','2026-11-20','Daily sales — Cosmos','sales','moda','cash1',5310000),
  T('t15','in','2026-11-19','Wholesale — Aziz Karimov','sales','ombor','usdcash',1850,'USD',1),
  T('t16','out','2026-11-19','Electricity — warehouse','utilities','ombor','bank',1150000,0,1),
  T('t17','out','2026-11-18','Quarterly VAT','taxes','moda','bank',6200000,0,1),
@@ -964,14 +993,14 @@ const TXS=[
  T('t21','in','2026-11-15','Kiosk sublease','rent','cafe','bank',2400000),
  T('t22','in','2026-11-14','Used equipment resale','other','ombor','cash1',1150000),
  T('t23','out','2026-11-12','Gas & water','utilities','cafe','uzcard',870000),
- T('t24','in','2026-11-12','Daily sales — Moda Butik','sales','moda','cash1',7240000),
+ T('t24','in','2026-11-12','Daily sales — Cosmos','sales','moda','cash1',7240000),
  T('t25','out','2026-11-10','Internet & POS fees','utilities','moda','uzcard',650000),
  T('t26','out','2026-11-05','Shop rent — Chilonzor','rent','moda','bank',8500000,0,1),
  T('t27','out','2026-11-03','Taxi & courier','transport','cafe','cash1',210000),
  T('t28','out','2026-11-01','Warehouse rent','rent','ombor','bank',6000000,0,1),
  T('t29','in','2026-10-30','Wholesale order — Malika Yusupova','sales','ombor','bank',14300000),
  T('t30','out','2026-10-28','Salaries — October','salaries','moda','bank',38400000),
- T('t31','in','2026-10-27','Daily sales — Moda Butik','sales','moda','cash1',6120000),
+ T('t31','in','2026-10-27','Daily sales — Cosmos','sales','moda','cash1',6120000),
  T('t32','out','2026-10-25','Shop rent — Chilonzor','rent','moda','bank',8500000)];
 const H=(date,amt,acc,note)=>({kind:'pay',date,amt,acc,note});
 const DEBTS=[
@@ -987,7 +1016,7 @@ const DEBTS=[
  {id:'d10',dir:'pay',name:'Gulnora Ergasheva',phone:'+998 91 404 50 60',type:'Supplier',amt:2400000,cur:'UZS',given:'2026-08-10',due:'2026-09-10',note:'Packaging materials',hist:[H('2026-09-08',2400000,'bank')]}];
 const REC=[
  {id:'r1',title:'Shop rent — Chilonzor',biz:'moda',amt:8500000,cur:'UZS',next:'2026-11-25',remind:true},
- {id:'r2',title:'Electricity — Bodom Café',biz:'cafe',amt:1150000,cur:'UZS',next:'2026-11-27',remind:true},
+ {id:'r2',title:'Electricity — Milliy',biz:'cafe',amt:1150000,cur:'UZS',next:'2026-11-27',remind:true},
  {id:'r3',title:'Salaries — all staff',biz:'moda',amt:38400000,cur:'UZS',next:'2026-11-28',remind:true},
  {id:'r4',title:'Warehouse rent',biz:'ombor',amt:6000000,cur:'UZS',next:'2026-12-01',remind:true},
  {id:'r5',title:'Internet & POS fees',biz:'moda',amt:650000,cur:'UZS',next:'2026-12-10',remind:false}];
@@ -1011,17 +1040,17 @@ const CONTACTS=[
  {name:'Gulnora Ergasheva',type:'Supplier',phone:'+998 91 404 50 60',txn:5,last:'2026-09-08'},
  {name:'Bekzod Nazarov',type:'Partner',phone:'+998 90 555 21 21',txn:4,last:'2026-07-15'},
  {name:'Akmal Rashidov',type:'Partner',phone:'+998 94 610 77 88',txn:7,last:'2026-10-25'}];
-const USERS=[{name:'Jasur Rahimov',role:'Owner',access:'Full access · all businesses'},{name:'Nodira Saidova',role:'Accountant',access:'Entries, debts & reports · no settings'},{name:'Otabek Yuldashev',role:'Cashier',access:'Bodom Café only · add income & expenses'}];
+const USERS=[{name:'Zokir Rahimov',role:'Owner',access:'Full access · all businesses'},{name:'Nodira Saidova',role:'Accountant',access:'Entries, debts & reports · no settings'},{name:'Otabek Yuldashev',role:'Cashier',access:'Milliy only · add income & expenses'}];
 const seg=on=>({bg:on?'var(--surface)':'transparent',fg:on?'var(--ink)':'var(--muted)',sh:on?'0 1px 3px rgba(10,20,30,.14)':'none'});
 const chip=(on,c)=>{c=c||'var(--primary)';return {bg:on?'color-mix(in oklch, '+c+' 12%, var(--surface))':'var(--surface)',fg:on?c:'var(--ink)',bd:on?c:'var(--line)'}};
 const EMP={moda:[{id:'e1',name:'Dilshod Ergashev',role:'sales',sal:6500000},{id:'e2',name:'Zarina Qodirova',role:'seller',sal:4200000},{id:'e3',name:'Kamola Usmonova',role:'tailor',sal:4800000},{id:'e4',name:'Shahzoda Rasulova',role:'seller',sal:4200000}],ombor:[{id:'e5',name:'Sherzod Mirzayev',role:'whman',sal:6000000},{id:'e6',name:'Botir Xolmatov',role:'loader',sal:3800000},{id:'e7',name:'Ulugbek Tursunov',role:'driver',sal:4500000}],cafe:[{id:'e8',name:'Otabek Yuldashev',role:'cashier',sal:4000000},{id:'e9',name:'Nigora Abdullayeva',role:'cook',sal:5500000},{id:'e10',name:'Javohir Sobirov',role:'barista',sal:4200000}]};
 Object.assign(S,{employee:['Employee','Сотрудник','Xodim'],salaryOne:['Salary','Зарплата','Maosh'],advance:['Advance','Аванс','Avans'],perMonth:['{v} / mo','{v} / мес','{v} / oy'],pickEmp:['Choose who receives the payment','Выберите, кому выдаётся выплата','To‘lov kimga berilishini tanlang'],empPicked:['{k} for {n} · amount filled from salary','{k} для {n} · сумма подставлена из оклада','{n} uchun {k} · summa maoshdan olindi'],
 er_sales:['Sales manager','Менеджер по продажам','Savdo menejeri'],er_seller:['Seller','Продавец','Sotuvchi'],er_tailor:['Tailor','Портной','Tikuvchi'],er_whman:['Warehouse manager','Заведующий складом','Ombor mudiri'],er_loader:['Loader','Грузчик','Yuklovchi'],er_driver:['Driver','Водитель','Haydovchi'],er_cashier:['Cashier','Кассир','Kassir'],er_cook:['Cook','Повар','Oshpaz'],er_barista:['Barista','Бариста','Barista']});
 const payAmt=(e,k)=>k==='advance'?Math.round(e.sal*0.4/100000)*100000:e.sal;
-const PAGES={dash:'space_dashboard',in:'south_west',out:'north_east',debts:'handshake',accounts:'account_balance_wallet',contacts:'group',reports:'bar_chart',settings:'settings'};
+const PAGES={dash:'space_dashboard',in:'south_west',out:'north_east',debts:'handshake',accounts:'account_balance_wallet',staff:'badge',contacts:'group',reports:'bar_chart',settings:'settings'};
 
 class Component extends DCLogic {
-  state={page:'dash',themeOverride:null,langOverride:null,cur:'UZS',months:12,w:window.innerWidth,txs:TXS,debts:DEBTS,accounts:ACCS,transfers:TRF,recurring:REC,rate:12650,rateInput:'12 650',modal:null,form:null,tf:null,pay:null,debtTab:'recv',debtStatus:'all',debtQ:'',debtId:null,fl:{in:{q:'',range:'month',cat:'all',biz:'all'},out:{q:'',range:'month',cat:'all',biz:'all'}},period:'month',ctType:'all',toast:null};
+  state={page:'dash',stBiz:'all',themeOverride:null,langOverride:null,cur:'UZS',months:12,w:window.innerWidth,txs:TXS,debts:DEBTS,accounts:ACCS,transfers:TRF,recurring:REC,rate:12650,rateInput:'12 650',modal:null,form:null,tf:null,pay:null,debtTab:'recv',debtStatus:'all',debtQ:'',debtId:null,fl:{in:{q:'',range:'month',cat:'all',biz:'all'},out:{q:'',range:'month',cat:'all',biz:'all'}},period:'month',ctType:'all',toast:null};
   scrollRef=React.createRef();
   componentDidMount(){this._r=()=>this.setState({w:window.innerWidth});window.addEventListener('resize',this._r);this.syncSel();}
   syncSel(){requestAnimationFrame(()=>document.querySelectorAll('select[data-val]').forEach(el=>{if(el.value!==el.dataset.val)el.value=el.dataset.val;}));}
@@ -1075,7 +1104,7 @@ class Component extends DCLogic {
 
   renderVals(){
     const s=this.state,P=this.props,rate=s.rate;
-    LG=s.langOverride||P.lang||'ru';if(!MONS[LG])LG='ru';LI={en:0,ru:1,uz:2}[LG];
+    LG=s.langOverride||P.lang||'uz';if(!MONS[LG])LG='uz';LI={en:0,ru:1,uz:2}[LG];
     const t=Object.fromEntries(Object.keys(S).map(k=>[k,S[k][LI]]));
     const langOpts=[['en','EN'],['ru','RU'],['uz','UZ']].map(([k,l])=>({label:l,onClick:()=>this.setState({langOverride:k}),...seg(LG===k)}));
     const device=P.device??'auto',mobile=device==='mobile'||s.w<860,desktop=!mobile;
@@ -1150,6 +1179,11 @@ class Component extends DCLogic {
     const repBiz=rb.map(x=>({name:BIZ[x.k].name,color:hc(BIZ[x.k].hue),inc:sp(x.i),out:sp(x.o),profit:'+'+sp(x.i-x.o),margin:Math.round((x.i-x.o)/x.i*100)+'%',inW:(x.i/rmx*100)+'%',outW:(x.o/rmx*100)+'%'}));
     const kpis=[{label:tt('revenue'),val:sp(iT),color:'var(--ink)',sub:'UZS · '+pfull},{label:tt('n_out'),val:sp(oT),color:'var(--ink)',sub:'UZS'},{label:tt('netProfit'),val:sp(iT-oT),color:'var(--income)',sub:'UZS'},{label:tt('profitMargin'),val:((iT-oT)/iT*100).toFixed(1)+'%',color:'var(--ink)',sub:tt('allBiz')}];
     const perChips=Object.keys(PER).map(k=>({label:tt('p_'+k),onClick:()=>this.setState({period:k}),...seg(s.period===k)}));
+    const stChips=['all',...Object.keys(BIZ)].map(k=>({label:k==='all'?tt('ct_all'):BIZ[k].name,onClick:()=>this.setState({stBiz:k}),...seg(s.stBiz===k)}));
+    const stAll=Object.keys(EMP).filter(k=>s.stBiz==='all'||k===s.stBiz).flatMap(k=>EMP[k].map(e=>({...e,bk:k})));
+    const stSum=stAll.reduce((a,e)=>a+e.sal,0);
+    const staff=stAll.map(e=>({name:e.name,initials:ini(e.name),role:tt('er_'+e.role),biz:BIZ[e.bk].name,bizColor:hc(BIZ[e.bk].hue),sal:sp(e.sal)+' UZS',salNote:tt('salaryOne'),onClick:()=>this.setState({modal:'add',form:{type:'out',amt:sp(e.sal),cur:'UZS',cat:'salaries',biz:e.bk,emp:e.id,payKind:'salary',acc:s.accounts.find(a=>a.cur==='UZS').id,date:TODAY,note:'',att:false,dir:'recv',person:'',phone:'',due:'2026-12-23'}})}));
+    const staffKpis=[{label:tt('staffCount'),v:String(stAll.length)},{label:tt('staffPayroll'),v:sp(stSum)+' UZS'},{label:tt('staffAvg'),v:sp(stAll.length?stSum/stAll.length:0)+' UZS'}];
     const ctChips=['all','Client','Supplier','Partner'].map(k=>({label:tt('ct_'+k),onClick:()=>this.setState({ctType:k}),...seg(s.ctType===k)}));
     const contacts=CONTACTS.filter(c=>s.ctType==='all'||c.type===s.ctType).map(c=>{const ds=s.debts.filter(d=>d.name===c.name);let b=0;ds.forEach(d=>{const v=this.dv(d);b+=(d.dir==='recv'?1:-1)*this.toUzs(v.rem,d.cur);});
       return {...c,type:tt('ty_'+c.type),initials:ini(c.name),txn:fm('txns',{n:c.txn,d:dShort(c.last)}),bal:b===0?'0 UZS':(b>0?'+':'−')+sp(b)+NB+'UZS',balColor:b>0?'var(--income)':b<0?'var(--expense)':'var(--muted)',balNote:b>0?tt('owesYou'):b<0?tt('youOwe'):tt('settled'),onClick:()=>{if(ds[0])this.go('debts',{debtTab:ds[0].dir,debtId:ds[0].id});}};});
@@ -1181,9 +1215,9 @@ class Component extends DCLogic {
         quick:[[tt('fullAmt'),v.rem],[tt('half'),Math.round(v.rem/2)],['25%',Math.round(v.rem/4)]].map(([l,n])=>({label:l,onClick:()=>this.setState(st=>({pay:{...st.pay,amt:sp(n)}}))})),
         accLabel:d.dir==='recv'?tt('receivedInto'):tt('paidFrom'),accChips:s.accounts.filter(a=>a.cur===d.cur).map(a=>({label:tx(a.name),...chip(p.acc===a.id),onClick:()=>this.setState(st=>({pay:{...st.pay,acc:a.id}}))})),onSave:()=>this.savePay()};}
     const fabOpts=[{label:tt('incomeOne'),sub:tt('fab_in'),icon:'south_west',color:'var(--income)',bg:'var(--income-bg)',onClick:()=>this.openAdd('in')},{label:tt('expenseOne'),sub:tt('fab_out'),icon:'north_east',color:'var(--expense)',bg:'var(--expense-bg)',onClick:()=>this.openAdd('out')},{label:tt('debtOne'),sub:tt('fab_debt'),icon:'handshake',color:'var(--primary)',bg:'var(--primary-bg)',onClick:()=>this.openAdd('debt')}];
-    const moreOpts=['in','out','accounts','reports','contacts','settings'].map(k=>({label:tt('n_'+k),icon:PAGES[k],go:()=>this.go(k)}));
+    const moreOpts=['in','out','accounts','reports','staff','contacts','settings'].map(k=>({label:tt('n_'+k),icon:PAGES[k],go:()=>this.go(k)}));
     const bnav=[['dash','home','space_dashboard'],['debts','n_debts','handshake'],[null,'',''],['accounts','wallets','account_balance_wallet'],['more','more','menu']];
-    const inMore=['in','out','reports','contacts','settings'].includes(page);
+    const inMore=['in','out','reports','staff','contacts','settings'].includes(page);
     const bottomNav=bnav.map(([k,l,ic])=>{const on=k==='more'?inMore:page===k;return {label:l?tt(l):'',icon:ic,fg:on?'var(--primary)':'var(--muted)',op:k?1:0,go:k==='more'?()=>this.setState({modal:'more'}):k?()=>this.go(k):()=>{}};});
     const sheet=mobile;
     return {
@@ -1192,7 +1226,7 @@ class Component extends DCLogic {
       headPad:mobile?'12px 16px':'16px 32px',titleSize:mobile?'17px':'21px',padPage:mobile?'16px 14px 28px':'28px 32px 48px',cardPad:mobile?'16px':'20px',cardPadL:mobile?'18px':'24px',heroSize:mobile?'34px':'46px',statSize:mobile?'19px':'25px',statMin:mobile?'150px':'220px',
       themeIcon:theme==='dark'?'light_mode':'dark_mode',toggleTheme:()=>this.setState({themeOverride:theme==='dark'?'light':'dark'}),
       scrollRef:this.scrollRef,goIn:()=>this.go('in'),goReports:()=>this.go('reports'),openFab:()=>this.setState({modal:'fab'}),openAddDebt:()=>this.openAdd('debt'),
-      isDash:page==='dash',isLedger,isOut:page==='out',isDebtList:page==='debts'&&!s.debtId,isDebtDetail:page==='debts'&&!!s.debtId,isAccounts:page==='accounts',isReports:page==='reports',isContacts:page==='contacts',isSettings:page==='settings',
+      isDash:page==='dash',isLedger,isOut:page==='out',isDebtList:page==='debts'&&!s.debtId,isDebtDetail:page==='debts'&&!!s.debtId,isAccounts:page==='accounts',isReports:page==='reports',isContacts:page==='contacts',isStaff:page==='staff',stChips,staff,staffKpis,isSettings:page==='settings',
       cu,cur:s.cur,totalBalLbl:fm('totalBalance',{n:s.accounts.length}),totalStr:sp(cv(total)),balParts,netStr:sp(cv(net)),netPrevStr:sp(cv(netP)),netChange:pctCh(net,netP)+' '+tt('vsOct'),netMargin:(net/incM*100).toFixed(1)+'%',
       stats,flow,gridLines,monthOpts,upcoming,recent,bizRows,
       L:L||{},bizOpts,donutBg,donutTotal:sp(outTot),catBreak,recurring,
