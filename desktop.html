@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CapitalFlow</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#E7EAE9}
+*{box-sizing:border-box}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+input,select,button,textarea{font-family:inherit;font-feature-settings:inherit}
+input::placeholder{color:var(--faint)}
+[data-cf-root]{height:100vh;height:100dvh;--bg:#F3F5F4;--surface:#FFFFFF;--surface2:#F1F4F3;--ink:#0F1B24;--muted:#56646E;--faint:#8A96A0;--line:#E2E7E5;--primary:#0B6B53;--primary-bg:#E2F1EB;--on-primary:#FFFFFF;--hero:#0D2233;--side:#0D2233;--side-ink:#D3DDE3;--side-muted:#7D91A0;--side-active:rgba(255,255,255,.09);--income:#0F8257;--income-bg:#E3F3EB;--expense:#C4372E;--expense-bg:#FBE8E6;--amber:#9C6209;--amber-bg:#FBF0DA;--info:#2B5C9F;--info-bg:#E5EDF8;--overlay:rgba(9,18,26,.42);--shadow:0 1px 2px rgba(15,27,36,.04),0 6px 20px rgba(15,27,36,.05)}
+[data-cf-root][data-cf-theme="dark"]{--bg:#091016;--surface:#0F1922;--surface2:#16222D;--ink:#E6ECEF;--muted:#98A6B0;--faint:#687986;--line:#1E2C38;--primary:#35B48C;--primary-bg:rgba(53,180,140,.14);--on-primary:#04130D;--hero:#10293A;--side:#060C11;--income:#3FC690;--income-bg:rgba(63,198,144,.13);--expense:#F26A5F;--expense-bg:rgba(242,106,95,.14);--amber:#E9AA4C;--amber-bg:rgba(233,170,76,.14);--info:#86AEEA;--info-bg:rgba(134,174,234,.14);--overlay:rgba(0,0,0,.6);--shadow:0 1px 2px rgba(0,0,0,.3)}
+[data-cf-root][data-cf-accent="navy"]{--primary:#1D3F70;--primary-bg:#E5ECF6}
+[data-cf-root][data-cf-accent="navy"][data-cf-theme="dark"]{--primary:#86A8E0;--primary-bg:rgba(134,168,224,.15);--on-primary:#08121F}
+@media (min-width:600px){[data-cf-root][data-cf-device="mobile"]{width:390px;height:844px;margin:24px auto;border-radius:44px;border:10px solid #0B1015;box-shadow:0 30px 80px rgba(0,0,0,.25)}}
+@keyframes cfToast{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</helmet>
+<div data-cf-root="1" data-cf-theme="{{ theme }}" data-cf-accent="{{ accent }}" data-cf-device="{{ device }}" style="position:relative;display:flex;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-feature-settings:'tnum' 1,'cv11' 1;font-size:14px;line-height:1.4;overflow:hidden">
+
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+<aside style="width:244px;flex:none;height:100%;overflow-y:auto;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;padding:22px 14px 16px;gap:22px">
+  <div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+    <div style="width:30px;height:30px;border-radius:9px;background:var(--primary);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 7px">
+      <div style="height:3px;border-radius:2px;background:#fff;width:100%"></div>
+      <div style="height:3px;border-radius:2px;background:#fff;width:60%"></div>
+    </div>
+    <div style="font-size:17px;font-weight:700;color:#fff;letter-spacing:-.01em">CapitalFlow</div>
+  </div>
+  <nav style="display:flex;flex-direction:column;gap:2px">
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="8">
+      <button onClick="{{ n.go }}" style="display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:10px;border:0;background:{{ n.bg }};color:{{ n.fg }};font-size:14px;font-weight:{{ n.fw }};cursor:pointer;text-align:left;width:100%">
+        <span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1;font-weight:400">{{ n.icon }}</span>
+        <span style="flex:1">{{ n.label }}</span>
+        <sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;background:var(--expense);color:#fff;border-radius:10px;padding:2px 7px">{{ n.badge }}</span></sc-if>
+      </button>
+    </sc-for>
+  </nav>
+  <div style="flex:1"></div>
+  <div style="border-top:1px solid rgba(255,255,255,.08);padding:14px 8px 0;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--side-muted)">{{ t.businesses }}</div>
+    <sc-for list="{{ bizList }}" as="b" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:8px;height:8px;border-radius:3px;background:{{ b.color }}"></span><span>{{ b.name }}</span></div>
+    </sc-for>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.08)">
+    <div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff">JR</div>
+    <div style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:#fff">Jasur Rahimov</span><span style="font-size:12px;color:var(--side-muted)">{{ t.roleOwner }}</span></div>
+  </div>
+</aside>
+</sc-if>
+
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;height:100%">
+  <header style="flex:none;display:flex;align-items:center;gap:12px;padding:{{ headPad }};border-bottom:1px solid var(--line);background:var(--surface)">
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <div style="width:30px;height:30px;border-radius:9px;background:var(--primary);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 7px;flex:none">
+        <div style="height:3px;border-radius:2px;background:#fff;width:100%"></div>
+        <div style="height:3px;border-radius:2px;background:#fff;width:60%"></div>
+      </div>
+    </sc-if>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div style="font-size:{{ titleSize }};font-weight:650;letter-spacing:-.015em">{{ pageTitle }}</div>
+      <div style="font-size:12px;color:var(--muted)">{{ pageSub }}</div>
+    </div>
+    <div style="display:flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px;flex:none">
+      <sc-for list="{{ langOpts }}" as="o" hint-placeholder-count="3">
+        <button onClick="{{ o.onClick }}" style="height:32px;min-width:34px;padding:0 8px;border:0;border-radius:7px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12px;font-weight:650;cursor:pointer">{{ o.label }}</button>
+      </sc-for>
+    </div>
+    <button onClick="{{ toggleTheme }}" title="Toggle theme" style="width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center">
+      <span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">{{ themeIcon }}</span>
+    </button>
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ openFab }}" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:10px;border:0;background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:600;cursor:pointer">
+        <span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">add</span>{{ t.newEntry }}
+      </button>
+    </sc-if>
+  </header>
+
+  <div ref="{{ scrollRef }}" style="flex:1;overflow:auto;padding:{{ padPage }}">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:20px">
+
+  <!-- DASHBOARD -->
+  <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:2 1 440px;min-width:0;background:var(--hero);color:#fff;border-radius:20px;padding:{{ cardPadL }};display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="font-size:13px;color:rgba(255,255,255,.72);font-weight:500">{{ totalBalLbl }}</div>
+          <div style="display:flex;background:rgba(255,255,255,.08);border-radius:10px;padding:3px;gap:2px">
+            <button onClick="{{ cu.setUzs }}" style="height:30px;padding:0 14px;border-radius:8px;border:0;background:{{ cu.uzsBg }};color:{{ cu.uzsFg }};font-size:13px;font-weight:600;cursor:pointer">UZS</button>
+            <button onClick="{{ cu.setUsd }}" style="height:30px;padding:0 14px;border-radius:8px;border:0;background:{{ cu.usdBg }};color:{{ cu.usdFg }};font-size:13px;font-weight:600;cursor:pointer">USD</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+          <span style="font-size:{{ heroSize }};font-weight:650;letter-spacing:-.025em;line-height:1">{{ totalStr }}</span>
+          <span style="font-size:18px;font-weight:500;color:rgba(255,255,255,.6)">{{ cur }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:18px">
+          <sc-for list="{{ balParts }}" as="p" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span style="font-size:12px;color:rgba(255,255,255,.6)">{{ p.label }}</span>
+              <span style="font-size:15px;font-weight:600">{{ p.val }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex:1 1 280px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:{{ cardPadL }};display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;color:var(--muted);font-weight:500">{{ t.netProfitMonth }}</span>
+          <span style="font-size:12px;font-weight:600;color:var(--income);background:var(--income-bg);padding:3px 8px;border-radius:6px">{{ netChange }}</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:32px;font-weight:650;letter-spacing:-.02em;color:var(--income)">{{ netStr }}</span><span style="font-size:14px;color:var(--muted)">{{ cur }}</span></div>
+        <div style="flex:1"></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>{{ t.profitMargin }}</span><span style="color:var(--ink);font-weight:600">{{ netMargin }}</span></div>
+          <div style="height:6px;border-radius:4px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ netMargin }};background:var(--income);border-radius:4px"></div></div>
+          <div style="font-size:12px;color:var(--muted)">{{ t.october }}: {{ netPrevStr }} {{ cur }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ statMin }},1fr));gap:16px">
+      <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
+        <button onClick="{{ st.onClick }}" style="text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPad }};display:flex;flex-direction:column;gap:10px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow)">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500">
+            <span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1;color:{{ st.color }}">{{ st.icon }}</span>{{ st.label }}
+          </div>
+          <div style="font-size:{{ statSize }};font-weight:650;letter-spacing:-.02em;line-height:1.1">{{ st.val }} <span style="font-size:13px;font-weight:500;color:var(--muted)">{{ cur }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px">
+            <span style="font-weight:600;color:{{ st.subColor }};background:{{ st.subBg }};padding:3px 7px;border-radius:6px">{{ st.sub }}</span>
+            <span style="color:var(--muted)">{{ st.sub2 }}</span>
+          </div>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:2 1 520px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:16px;font-weight:650">{{ t.cashFlow }}</span>
+            <span style="font-size:12px;color:var(--muted)">{{ t.millionUzs }}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="display:flex;gap:14px;font-size:12px;color:var(--muted)">
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:var(--income)"></span>{{ t.income }}</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:var(--expense)"></span>{{ t.expenses }}</span>
+            </div>
+            <div style="display:flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px">
+              <sc-for list="{{ monthOpts }}" as="o" hint-placeholder-count="2">
+                <button onClick="{{ o.onClick }}" style="height:28px;padding:0 12px;border:0;border-radius:7px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:12px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative;height:236px;margin-top:26px">
+          <div style="position:absolute;top:0;left:0;right:0;bottom:24px;display:flex;flex-direction:column;justify-content:space-between">
+            <sc-for list="{{ gridLines }}" as="g" hint-placeholder-count="4">
+              <div style="border-top:1px dashed var(--line);position:relative;height:0"><span style="position:absolute;right:0;top:-15px;font-size:11px;color:var(--faint)">{{ g.label }}</span></div>
+            </sc-for>
+          </div>
+          <div style="position:absolute;top:0;left:0;right:34px;bottom:0;display:flex;gap:4px">
+            <sc-for list="{{ flow }}" as="m" hint-placeholder-count="12">
+              <div title="{{ m.tip }}" style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:{{ m.op }}">
+                <div style="flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px">
+                  <div style="width:36%;max-width:16px;height:{{ m.inH }};background:var(--income);border-radius:4px 4px 1px 1px"></div>
+                  <div style="width:36%;max-width:16px;height:{{ m.outH }};background:var(--expense);border-radius:4px 4px 1px 1px"></div>
+                </div>
+                <div style="height:16px;font-size:11px;color:{{ m.lc }};font-weight:{{ m.lw }}">{{ m.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1 1 300px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:16px;font-weight:650">{{ t.dueWeek }}</span>
+          <span style="font-size:12px;color:var(--muted)">{{ t.weekRange }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)">
+              <div style="width:42px;flex:none;display:flex;flex-direction:column;align-items:center;border-radius:10px;background:var(--surface2);padding:5px 0">
+                <span style="font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase">{{ u.wd }}</span>
+                <span style="font-size:16px;font-weight:650">{{ u.day }}</span>
+              </div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ u.title }}</span>
+                <span style="font-size:12px;color:var(--muted)">{{ u.sub }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
+                <span style="font-size:13px;font-weight:600;color:{{ u.color }};white-space:nowrap">{{ u.amt }}</span>
+                <span style="font-size:11px;font-weight:600;color:{{ u.whenColor }};background:{{ u.whenBg }};padding:2px 6px;border-radius:5px">{{ u.when }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px">
+      <div style="flex:2 1 520px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:16px;font-weight:650">{{ t.recentTx }}</span>
+          <button onClick="{{ goIn }}" style="border:0;background:none;color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;padding:0">{{ t.viewAll }}</button>
+        </div>
+        <sc-for list="{{ recent }}" as="t" hint-placeholder-count="6">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)">
+            <div style="width:36px;height:36px;flex:none;border-radius:10px;background:{{ t.iconBg }};color:{{ t.color }};display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1">{{ t.icon }}</span></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+              <span style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.meta }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+              <span style="font-size:14px;font-weight:650;color:{{ t.color }};white-space:nowrap">{{ t.amtStr }}</span>
+              <span style="font-size:12px;color:var(--muted)">{{ t.dateStr }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1 1 300px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:16px;font-weight:650">{{ t.byBusiness }}</span>
+          <button onClick="{{ goReports }}" style="border:0;background:none;color:var(--primary);font-size:13px;font-weight:600;cursor:pointer;padding:0">{{ t.report }}</button>
+        </div>
+        <sc-for list="{{ bizRows }}" as="b" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <span style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600"><span style="width:8px;height:8px;border-radius:3px;background:{{ b.color }}"></span>{{ b.name }}</span>
+              <span style="font-size:13px;font-weight:600;color:var(--income)">+{{ b.profit }}</span>
+            </div>
+            <div style="height:6px;border-radius:4px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ b.w }};background:{{ b.color }};border-radius:4px"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>{{ t.income }} {{ b.inc }}</span><span>{{ t.margin }} {{ b.margin }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- INCOME / EXPENSES -->
+  <sc-if value="{{ isLedger }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch">
+      <div style="flex:1 1 320px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:13px;color:var(--muted);font-weight:500">{{ L.totalLabel }}</span>
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:32px;font-weight:650;letter-spacing:-.02em;color:{{ L.color }}">{{ L.totalStr }}</span><span style="color:var(--muted)">UZS</span></div>
+        <span style="font-size:12px;color:var(--muted)">{{ L.totalSub }}</span>
+      </div>
+      <button onClick="{{ L.onAdd }}" style="flex:0 1 220px;min-height:96px;border-radius:16px;border:1px dashed {{ L.color }};background:{{ L.bg }};color:{{ L.color }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:14px;font-weight:650">
+        <span style="font-family:'Material Symbols Outlined';font-size:26px;line-height:1">add_circle</span>{{ L.addLabel }}
+      </button>
+    </div>
+
+    <sc-if value="{{ isOut }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:1 1 420px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:650">{{ t.byCategory }}</span><span style="font-size:12px;color:var(--muted)">{{ t.nov2026 }}</span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+            <div style="width:176px;height:176px;flex:none;border-radius:50%;background:{{ donutBg }};display:flex;align-items:center;justify-content:center;margin:0 auto">
+              <div style="width:124px;height:124px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+                <span style="font-size:11px;color:var(--muted)">{{ t.total }}</span>
+                <span style="font-size:17px;font-weight:650">{{ donutTotal }}</span>
+                <span style="font-size:11px;color:var(--muted)">UZS</span>
+              </div>
+            </div>
+            <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:9px">
+              <sc-for list="{{ catBreak }}" as="c" hint-placeholder-count="8">
+                <div style="display:grid;grid-template-columns:10px minmax(0,1fr) auto 40px;gap:10px;align-items:center;font-size:13px">
+                  <span style="width:10px;height:10px;border-radius:3px;background:{{ c.color }}"></span>
+                  <span>{{ c.name }}</span>
+                  <span style="font-weight:600">{{ c.amt }}</span>
+                  <span style="color:var(--muted);text-align:right">{{ c.pct }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1 1 340px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:16px;font-weight:650">{{ t.recurringExp }}</span><span style="font-size:12px;color:var(--muted)">{{ t.reminders }}</span></div>
+          <sc-for list="{{ recurring }}" as="r" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                <span style="font-size:13px;font-weight:600">{{ r.title }}</span>
+                <span style="font-size:12px;color:var(--muted)">{{ r.sub }} · <span style="color:{{ r.nextColor }};font-weight:600">{{ r.next }}</span></span>
+              </div>
+              <span style="font-size:13px;font-weight:600;white-space:nowrap">{{ r.amt }}</span>
+              <button onClick="{{ r.onToggle }}" title="Reminder" style="width:38px;height:22px;flex:none;border-radius:11px;border:0;background:{{ r.trackBg }};position:relative;cursor:pointer;padding:0">
+                <span style="position:absolute;top:3px;left:{{ r.knob }};width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)"></span>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;padding:16px;border-bottom:1px solid var(--line)">
+        <div style="flex:1 1 220px;display:flex;align-items:center;gap:8px;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface)">
+          <span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1;color:var(--faint)">search</span>
+          <input value="{{ L.q }}" onChange="{{ L.onQ }}" placeholder="{{ t.searchTx }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:14px">
+        </div>
+        <select data-val="{{ L.range }}" value="{{ L.range }}" onChange="{{ L.onRange }}" style="flex:1 1 140px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px">
+          <option value="today">{{ t.opt_today }}</option><option value="7d">{{ t.opt_7d }}</option><option value="month">{{ t.opt_month }}</option><option value="all">{{ t.opt_all }}</option>
+        </select>
+        <select data-val="{{ L.cat }}" value="{{ L.cat }}" onChange="{{ L.onCat }}" style="flex:1 1 150px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px">
+          <sc-for list="{{ L.catOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+        </select>
+        <select data-val="{{ L.biz }}" value="{{ L.biz }}" onChange="{{ L.onBiz }}" style="flex:1 1 160px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px;font-size:14px">
+          <sc-for list="{{ bizOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+        </select>
+      </div>
+      <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+        <div style="display:grid;grid-template-columns:80px minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr) 150px 28px;gap:14px;padding:10px 20px;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface2)">
+          <span>{{ t.colDate }}</span><span>{{ t.colDesc }}</span><span>{{ t.colCat }}</span><span>{{ t.colBiz }}</span><span>{{ t.colAcc }}</span><span style="text-align:right">{{ t.colAmt }}</span><span></span>
+        </div>
+        <sc-for list="{{ L.rows }}" as="t" hint-placeholder-count="8">
+          <div style="display:grid;grid-template-columns:80px minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr) 150px 28px;gap:14px;padding:13px 20px;border-top:1px solid var(--line);align-items:center;font-size:14px" style-hover="background:var(--surface2)">
+            <span style="color:var(--muted);font-size:13px">{{ t.dateStr }}</span>
+            <span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+            <span><span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--ink);display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:2px;background:{{ t.catColor }}"></span>{{ t.catName }}</span></span>
+            <span style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.bizName }}</span>
+            <span style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.accName }}</span>
+            <span style="text-align:right;font-weight:650;color:{{ t.color }};white-space:nowrap">{{ t.amtStr }}</span>
+            <span title="Receipt attached" style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1;color:var(--faint);opacity:{{ t.attOp }}">attach_file</span>
+          </div>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{ L.rows }}" as="t" hint-placeholder-count="8">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)">
+            <div style="width:36px;height:36px;flex:none;border-radius:10px;background:{{ t.iconBg }};color:{{ t.color }};display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1">{{ t.icon }}</span></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+              <span style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.meta }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+              <span style="font-size:14px;font-weight:650;color:{{ t.color }};white-space:nowrap">{{ t.amtStr }}</span>
+              <span style="font-size:12px;color:var(--muted)">{{ t.dateStr }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </sc-if>
+      <sc-if value="{{ L.empty }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:14px">{{ t.noEntries }}</div>
+      </sc-if>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--line);background:var(--surface2);font-size:13px">
+        <span style="color:var(--muted)">{{ L.count }}</span>
+        <span style="font-weight:650">{{ t.totalColon }} <span style="color:{{ L.color }}">{{ L.totalStr }} UZS</span></span>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- DEBTS LIST -->
+  <sc-if value="{{ isDebtList }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+      <sc-for list="{{ debtTabs }}" as="tb" hint-placeholder-count="2">
+        <button onClick="{{ tb.onClick }}" style="text-align:left;background:var(--surface);border:{{ tb.bd }};border-radius:16px;padding:{{ cardPadL }};display:flex;flex-direction:column;gap:10px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1;color:{{ tb.color }}">{{ tb.icon }}</span>{{ tb.label }}</span>
+            <span style="font-size:12px;color:var(--muted)">{{ tb.count }}</span>
+          </div>
+          <div style="font-size:28px;font-weight:650;letter-spacing:-.02em">{{ tb.total }} <span style="font-size:13px;color:var(--muted);font-weight:500">UZS</span></div>
+          <div style="font-size:12px;font-weight:600;color:var(--expense)">{{ tb.overdue }}</div>
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <div style="display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap">
+        <sc-for list="{{ statusChips }}" as="c" hint-placeholder-count="5">
+          <button onClick="{{ c.onClick }}" style="height:32px;padding:0 12px;border:0;border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.sh }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button>
+        </sc-for>
+      </div>
+      <div style="flex:1 1 200px;display:flex;align-items:center;gap:8px;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface)">
+        <span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1;color:var(--faint)">search</span>
+        <input value="{{ debtQ }}" onChange="{{ onDebtQ }}" placeholder="{{ t.searchDebt }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:14px">
+      </div>
+      <button onClick="{{ openAddDebt }}" style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:10px;border:0;background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">add</span>{{ t.newDebt }}</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <sc-for list="{{ debtRows }}" as="d" hint-placeholder-count="5">
+        <div onClick="{{ d.onOpen }}" style="background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;cursor:pointer;box-shadow:var(--shadow)" style-hover="border-color:var(--faint)">
+          <div style="flex:1 1 210px;min-width:0;display:flex;align-items:center;gap:12px">
+            <div style="width:40px;height:40px;flex:none;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:650;color:var(--muted)">{{ d.initials }}</div>
+            <div style="min-width:0;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ d.name }}</span>
+              <span style="font-size:12px;color:var(--muted)">{{ d.type }} · {{ d.phone }}</span>
+            </div>
+          </div>
+          <div style="flex:1.4 1 220px;min-width:0;display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+              <span style="font-size:16px;font-weight:650;color:{{ d.remColor }}">{{ d.remStr }}</span>
+              <span style="font-size:12px;color:var(--muted)">{{ d.pctOf }}</span>
+            </div>
+            <div style="height:6px;border-radius:4px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ d.pct }};background:{{ d.bar }};border-radius:4px"></div></div>
+          </div>
+          <div style="flex:0 0 128px;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:13px;font-weight:600">{{ d.dueStr }}</span>
+            <span style="font-size:12px;font-weight:600;color:{{ d.dueColor }}">{{ d.dueNote }}</span>
+          </div>
+          <span style="font-size:12px;font-weight:600;color:{{ d.stColor }};background:{{ d.stBg }};padding:4px 9px;border-radius:6px;white-space:nowrap">{{ d.stLabel }}</span>
+          <div style="display:flex;gap:6px;margin-left:auto;opacity:{{ d.actOp }};pointer-events:{{ d.actPe }}">
+            <button onClick="{{ d.onPay }}" title="Record payment" style="height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1;color:var(--primary)">payments</span>{{ t.payment }}</button>
+            <button onClick="{{ d.onRemind }}" title="Send reminder" style="width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1">sms</span></button>
+            <button onClick="{{ d.onPaid }}" title="Mark as paid" style="width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--income);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1">check</span></button>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ noDebts }}" hint-placeholder-val="{{ false }}"><div style="padding:40px;text-align:center;color:var(--muted)">{{ t.noDebts }}</div></sc-if>
+    </div>
+  </sc-if>
+
+  <!-- DEBT DETAIL -->
+  <sc-if value="{{ isDebtDetail }}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ backDebts }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:0"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1">arrow_back</span>{{ det.backLabel }}</button>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--primary-bg);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:650;flex:none">{{ det.initials }}</div>
+      <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:20px;font-weight:650">{{ det.name }}</span><span style="font-size:12px;font-weight:600;color:{{ det.stColor }};background:{{ det.stBg }};padding:3px 9px;border-radius:6px">{{ det.stLabel }}</span></div>
+        <span style="font-size:13px;color:var(--muted)">{{ det.type }} · {{ det.phone }} · {{ det.dirLabel }}</span>
+      </div>
+      <sc-if value="{{ det.open }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onClick="{{ det.onPay }}" style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:10px;border:0;background:var(--primary);color:var(--on-primary);font-size:14px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">payments</span>{{ t.recordPayment }}</button>
+          <button onClick="{{ det.onRemind }}" style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">sms</span>{{ t.sendReminder }}</button>
+          <button onClick="{{ det.onPaid }}" style="display:flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--income);font-size:14px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">check_circle</span>{{ t.markPaid }}</button>
+        </div>
+      </sc-if>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+      <div style="flex:1 1 340px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:13px;color:var(--muted);font-weight:500">{{ t.remaining }}</span>
+          <span style="font-size:34px;font-weight:650;letter-spacing:-.02em;color:{{ det.remColor }}">{{ det.remStr }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="height:10px;border-radius:6px;background:var(--surface2);overflow:hidden"><div style="height:100%;width:{{ det.pct }};background:{{ det.bar }};border-radius:6px"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>{{ t.paid }} {{ det.paidStr }}</span><span>{{ det.pct }}</span></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:16px">
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:var(--muted)">{{ t.originalAmt }}</span><span style="font-weight:600">{{ det.amtStr }}</span></div>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:var(--muted)">{{ t.dateGiven }}</span><span style="font-weight:600">{{ det.given }}</span></div>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:var(--muted)">{{ t.dueDate }}</span><span style="font-weight:600">{{ det.due }}</span></div>
+          <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:var(--muted)">{{ t.status }}</span><span style="font-weight:600;color:{{ det.dueColor }}">{{ det.dueNote }}</span></div>
+        </div>
+        <div style="border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;color:var(--muted)">{{ t.note }}</span><span>{{ det.note }}</span></div>
+      </div>
+      <div style="flex:1.3 1 380px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px">
+        <span style="font-size:16px;font-weight:650">{{ t.payHistory }}</span>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ detHist }}" as="h" hint-placeholder-count="4">
+            <div style="display:flex;gap:14px">
+              <div style="width:14px;flex:none;display:flex;flex-direction:column;align-items:center">
+                <span style="width:12px;height:12px;border-radius:50%;background:{{ h.dot }};border:3px solid var(--surface);box-shadow:0 0 0 1px {{ h.dot }};margin-top:3px;flex:none"></span>
+                <span style="flex:1;width:2px;background:var(--line);display:{{ h.line }}"></span>
+              </div>
+              <div style="flex:1;min-width:0;display:flex;justify-content:space-between;gap:12px;padding-bottom:22px">
+                <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+                  <span style="font-size:14px;font-weight:600">{{ h.title }}</span>
+                  <span style="font-size:12px;color:var(--muted)">{{ h.date }} · {{ h.sub }}</span>
+                </div>
+                <span style="font-size:14px;font-weight:650;white-space:nowrap;color:{{ h.amtColor }}">{{ h.amt }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ACCOUNTS -->
+  <sc-if value="{{ isAccounts }}" hint-placeholder-val="{{ false }}">
+    <div style="background:var(--hero);color:#fff;border-radius:20px;padding:{{ cardPadL }};display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:13px;color:rgba(255,255,255,.7)">{{ t.totalAll }} {{ rateStr }} UZS/USD</span>
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:{{ heroSize }};font-weight:650;letter-spacing:-.025em;line-height:1">{{ accTotalStr }}</span><span style="font-size:16px;color:rgba(255,255,255,.6)">UZS</span></div>
+        <span style="font-size:13px;color:rgba(255,255,255,.7)">{{ accSplit }}</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onClick="{{ openTransfer }}" style="display:flex;align-items:center;gap:6px;height:42px;padding:0 16px 0 12px;border-radius:10px;border:0;background:#fff;color:#0D2233;font-size:14px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">swap_horiz</span>{{ t.transfer }}</button>
+        <button onClick="{{ openExchange }}" style="display:flex;align-items:center;gap:6px;height:42px;padding:0 16px 0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:14px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">currency_exchange</span>{{ t.exchangeBtn }}</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+      <sc-for list="{{ accCards }}" as="a" hint-placeholder-count="6">
+        <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:40px;height:40px;border-radius:11px;background:var(--surface2);color:var(--primary);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:21px;line-height:1">{{ a.icon }}</span></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+              <span style="font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.name }}</span>
+              <span style="font-size:12px;color:var(--muted)">{{ a.kind }} · {{ a.biz }}</span>
+            </div>
+            <span style="font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 6px">{{ a.cur }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:24px;font-weight:650;letter-spacing:-.02em">{{ a.balStr }}</span>
+            <span style="font-size:12px;color:var(--muted)">{{ a.sub }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:16px;font-weight:650;margin-bottom:6px">{{ t.transfersEx }}</span>
+      <sc-for list="{{ transfers }}" as="x" hint-placeholder-count="4">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)">
+          <div style="width:36px;height:36px;flex:none;border-radius:10px;background:var(--info-bg);color:var(--info);display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1">{{ x.icon }}</span></div>
+          <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:14px;font-weight:600">{{ x.route }}</span>
+            <span style="font-size:12px;color:var(--muted)">{{ x.kind }} · {{ x.date }}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+            <span style="font-size:14px;font-weight:650">{{ x.amt }}</span>
+            <span style="font-size:12px;color:var(--muted)">{{ x.recv }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <!-- REPORTS -->
+  <sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div style="display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap">
+        <sc-for list="{{ perChips }}" as="c" hint-placeholder-count="4">
+          <button onClick="{{ c.onClick }}" style="height:32px;padding:0 12px;border:0;border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.sh }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button onClick="{{ exportPdf }}" style="display:flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:19px;line-height:1;color:var(--expense)">picture_as_pdf</span>{{ t.exportPdf }}</button>
+        <button onClick="{{ exportXls }}" style="display:flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Outlined';font-size:19px;line-height:1;color:var(--income)">table_view</span>{{ t.exportXls }}</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax({{ statMin }},1fr));gap:16px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPad }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:13px;color:var(--muted);font-weight:500">{{ k.label }}</span>
+          <span style="font-size:{{ statSize }};font-weight:650;letter-spacing:-.02em;color:{{ k.color }}">{{ k.val }}</span>
+          <span style="font-size:12px;color:var(--muted)">{{ k.sub }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+      <div style="flex:1 1 380px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><span style="font-size:16px;font-weight:650">{{ t.pnl }}</span><span style="font-size:12px;color:var(--muted)">{{ perLabel }}</span></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 0">{{ t.income }}</div>
+        <sc-for list="{{ incLines }}" as="l" hint-placeholder-count="4">
+          <div style="display:flex;justify-content:space-between;padding:9px 0 9px 12px;border-top:1px solid var(--line);font-size:14px"><span>{{ l.name }}</span><span>{{ l.v }}</span></div>
+        </sc-for>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-weight:650"><span>{{ t.totalIncome }}</span><span style="color:var(--income)">{{ incTotal }}</span></div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:18px 0 8px">{{ t.expenses }}</div>
+        <sc-for list="{{ outLines }}" as="l" hint-placeholder-count="8">
+          <div style="display:flex;justify-content:space-between;padding:9px 0 9px 12px;border-top:1px solid var(--line);font-size:14px"><span>{{ l.name }}</span><span>{{ l.v }}</span></div>
+        </sc-for>
+        <div style="display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-weight:650"><span>{{ t.totalExpenses }}</span><span style="color:var(--expense)">{{ outTotal }}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:16px;margin-top:10px;border-radius:12px;background:var(--income-bg);font-weight:700;font-size:16px"><span>{{ t.netProfit }}</span><span style="color:var(--income)">{{ pnlNet }} UZS</span></div>
+      </div>
+      <div style="flex:1 1 380px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:650">{{ t.compareBiz }}</span><span style="font-size:12px;color:var(--muted)">UZS</span></div>
+        <sc-for list="{{ repBiz }}" as="b" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650"><span style="width:9px;height:9px;border-radius:3px;background:{{ b.color }}"></span>{{ b.name }}</span>
+              <span style="font-size:12px;font-weight:600;color:var(--income);background:var(--income-bg);padding:3px 8px;border-radius:6px">{{ t.margin }} {{ b.margin }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:12px">
+              <span style="color:var(--muted)">{{ t.income }}</span><div style="height:8px;border-radius:4px;background:var(--surface2)"><div style="height:100%;width:{{ b.inW }};background:var(--income);border-radius:4px"></div></div><span style="font-weight:600;text-align:right">{{ b.inc }}</span>
+              <span style="color:var(--muted)">{{ t.expenses }}</span><div style="height:8px;border-radius:4px;background:var(--surface2)"><div style="height:100%;width:{{ b.outW }};background:var(--expense);border-radius:4px"></div></div><span style="font-weight:600;text-align:right">{{ b.out }}</span>
+              <span style="color:var(--muted)">{{ t.profit }}</span><span></span><span style="font-weight:700;text-align:right;color:var(--income)">{{ b.profit }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- CONTACTS -->
+  <sc-if value="{{ isContacts }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;align-self:flex-start;flex-wrap:wrap">
+      <sc-for list="{{ ctChips }}" as="c" hint-placeholder-count="4">
+        <button onClick="{{ c.onClick }}" style="height:32px;padding:0 12px;border:0;border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.sh }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden">
+      <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="8">
+        <div onClick="{{ c.onClick }}" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 20px;border-top:1px solid var(--line);cursor:pointer" style-hover="background:var(--surface2)">
+          <div style="flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:12px">
+            <div style="width:38px;height:38px;flex:none;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:650;color:var(--muted)">{{ c.initials }}</div>
+            <div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:650">{{ c.name }}</span><span style="font-size:12px;color:var(--muted)">{{ c.phone }}</span></div>
+          </div>
+          <span style="flex:0 0 90px;font-size:12px;font-weight:600;color:var(--muted)">{{ c.type }}</span>
+          <span style="flex:0 0 150px;font-size:12px;color:var(--muted)">{{ c.txn }}</span>
+          <div style="flex:0 0 170px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto">
+            <span style="font-size:14px;font-weight:650;color:{{ c.balColor }}">{{ c.bal }}</span>
+            <span style="font-size:11px;color:var(--muted)">{{ c.balNote }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <!-- SETTINGS -->
+  <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:16px;font-weight:650;margin-bottom:8px">{{ t.bizBranches }}</span>
+        <sc-for list="{{ bizList }}" as="b" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)">
+            <span style="width:10px;height:10px;border-radius:3px;background:{{ b.color }}"></span>
+            <div style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600">{{ b.name }}</span><span style="font-size:12px;color:var(--muted)">{{ b.sub }}</span></div>
+            <span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1;color:var(--faint)">chevron_right</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px">
+        <span style="font-size:16px;font-weight:650">{{ t.currencies }}</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span style="font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--primary-bg);color:var(--primary)">{{ t.baseCur }}</span><span style="font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--surface2)">USD</span></div>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)">{{ t.defRate }}
+          <div style="display:flex;align-items:center;gap:8px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px"><input value="{{ rateInput }}" onChange="{{ onRate }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;font-weight:600"><span style="color:var(--muted)">UZS</span></div>
+        </label>
+        <span style="font-size:12px;color:var(--muted)">{{ t.rateHint }}</span>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:16px;font-weight:650">{{ t.categories }}</span>
+        <span style="font-size:12px;font-weight:600;color:var(--muted)">{{ t.income }}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ inCatList }}" as="c" hint-placeholder-count="4"><span style="font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--line)">{{ c.name }}</span></sc-for></div>
+        <span style="font-size:12px;font-weight:600;color:var(--muted)">{{ t.expenses }}</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ outCatList }}" as="c" hint-placeholder-count="8"><span style="font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid var(--line)">{{ c.name }}</span></sc-for></div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:16px;font-weight:650;margin-bottom:8px">{{ t.team }}</span>
+        <sc-for list="{{ users }}" as="u" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)">
+            <div style="width:36px;height:36px;flex:none;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:650;color:var(--muted)">{{ u.initials }}</div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:600">{{ u.name }}</span><span style="font-size:12px;color:var(--muted)">{{ u.access }}</span></div>
+            <span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:{{ u.bg }};color:{{ u.fg }}">{{ u.role }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  </div>
+  </div>
+
+  <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+    <nav style="flex:none;position:relative;height:76px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 6px 10px">
+      <sc-for list="{{ bottomNav }}" as="b" hint-placeholder-count="5">
+        <button onClick="{{ b.go }}" style="height:56px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{ b.fg }};cursor:pointer;font-size:11px;font-weight:600;opacity:{{ b.op }}">
+          <span style="font-family:'Material Symbols Outlined';font-size:24px;line-height:1">{{ b.icon }}</span>{{ b.label }}
+        </button>
+      </sc-for>
+      <button onClick="{{ openFab }}" style="position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;border:4px solid var(--bg);background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px rgba(11,60,45,.3)">
+        <span style="font-family:'Material Symbols Outlined';font-size:30px;line-height:1">add</span>
+      </button>
+    </nav>
+  </sc-if>
+</div>
+
+<!-- MODALS -->
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeModal }}" style="position:absolute;inset:0;background:var(--overlay);display:flex;align-items:{{ overlayAlign }};justify-content:center;padding:{{ overlayPad }};z-index:20">
+  <div onClick="{{ stop }}" style="width:100%;max-width:{{ modalW }};max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);border-radius:{{ modalRadius }};box-shadow:0 24px 60px rgba(0,0,0,.25);display:flex;flex-direction:column">
+
+    <sc-if value="{{ isFab }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:22px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:17px;font-weight:650">{{ t.whatAdd }}</span><button onClick="{{ closeModal }}" style="width:36px;height:36px;border:0;border-radius:10px;background:var(--surface2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">close</span></button></div>
+        <sc-for list="{{ fabOpts }}" as="o" hint-placeholder-count="3">
+          <button onClick="{{ o.onClick }}" style="display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-align:left" style-hover="border-color:var(--faint)">
+            <div style="width:46px;height:46px;flex:none;border-radius:12px;background:{{ o.bg }};color:{{ o.color }};display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:24px;line-height:1">{{ o.icon }}</span></div>
+            <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:650">{{ o.label }}</span><span style="font-size:12px;color:var(--muted)">{{ o.sub }}</span></div>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMore }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:18px 16px;display:flex;flex-direction:column;gap:4px">
+        <sc-for list="{{ moreOpts }}" as="o" hint-placeholder-count="5">
+          <button onClick="{{ o.go }}" style="display:flex;align-items:center;gap:14px;height:52px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;text-align:left">
+            <span style="font-family:'Material Symbols Outlined';font-size:22px;line-height:1;color:var(--muted)">{{ o.icon }}</span>{{ o.label }}
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAdd }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:20px 22px 0;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:17px;font-weight:650">{{ t.newEntry }}</span>
+        <button onClick="{{ closeModal }}" style="width:36px;height:36px;border:0;border-radius:10px;background:var(--surface2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">close</span></button>
+      </div>
+      <div style="padding:16px 22px 22px;display:flex;flex-direction:column;gap:18px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface2);border-radius:12px;padding:4px;gap:4px">
+          <sc-for list="{{ F.typeOpts }}" as="o" hint-placeholder-count="3">
+            <button onClick="{{ o.onClick }}" style="height:38px;border:0;border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:14px;font-weight:650;cursor:pointer">{{ o.label }}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ F.isDebt }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <sc-for list="{{ F.dirOpts }}" as="o" hint-placeholder-count="2">
+              <button onClick="{{ o.onClick }}" style="height:40px;border:1px solid {{ o.bd }};border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:10px;border-bottom:2px solid {{ F.color }};padding-bottom:8px">
+          <input value="{{ F.amt }}" onChange="{{ F.onAmt }}" placeholder="0" inputmode="numeric" autofocus="autofocus" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:{{ F.color }};font-size:36px;font-weight:650;letter-spacing:-.02em;padding:0">
+          <div style="display:flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px">
+            <sc-for list="{{ F.curOpts }}" as="o" hint-placeholder-count="2">
+              <button onClick="{{ o.onClick }}" style="height:30px;padding:0 12px;border:0;border-radius:7px;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-size:13px;font-weight:650;cursor:pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ F.isTx }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:600;color:var(--muted)">{{ t.colCat }}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ F.catChips }}" as="o" hint-placeholder-count="4">
+                <button onClick="{{ o.onClick }}" style="height:34px;padding:0 12px;border:1px solid {{ o.bd }};border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:600;color:var(--muted)">{{ t.colBiz }}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ F.bizChips }}" as="o" hint-placeholder-count="3">
+                <button onClick="{{ o.onClick }}" style="height:34px;padding:0 12px;border:1px solid {{ o.bd }};border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <sc-if value="{{ F.isSal }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--surface2)">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <span style="font-size:12px;font-weight:600;color:var(--muted)">{{ t.employee }} · {{ F.bizName }}</span>
+                <div style="display:flex;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:3px;gap:2px">
+                  <sc-for list="{{ F.kindOpts }}" as="o" hint-placeholder-count="2">
+                    <button onClick="{{ o.onClick }}" style="height:28px;padding:0 12px;border:0;border-radius:7px;background:{{ o.bg }};color:{{ o.fg }};font-size:12px;font-weight:650;cursor:pointer">{{ o.label }}</button>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
+                <sc-for list="{{ F.empChips }}" as="e" hint-placeholder-count="3">
+                  <button onClick="{{ e.onClick }}" style="display:flex;align-items:center;gap:10px;padding:10px;border:1px solid {{ e.bd }};border-radius:10px;background:{{ e.bg }};color:var(--ink);cursor:pointer;text-align:left">
+                    <span style="width:34px;height:34px;flex:none;border-radius:50%;background:var(--surface2);color:{{ e.fg }};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{ e.initials }}</span>
+                    <span style="display:flex;flex-direction:column;gap:1px;min-width:0">
+                      <span style="font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.name }}</span>
+                      <span style="font-size:11px;color:var(--muted)">{{ e.role }} · {{ e.sal }}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+              <span style="font-size:12px;color:{{ F.empHintColor }}">{{ F.empHint }}</span>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12px;font-weight:600;color:var(--muted)">{{ t.colAcc }}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ F.accChips }}" as="o" hint-placeholder-count="4">
+                <button onClick="{{ o.onClick }}" style="height:34px;padding:0 12px;border:1px solid {{ o.bd }};border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="font-family:'Material Symbols Outlined';font-size:16px;line-height:1">{{ o.icon }}</span>{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ F.isDebt }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)">{{ t.personCo }}<input value="{{ F.person }}" onChange="{{ F.onPerson }}" placeholder="e.g. Aziz Karimov" style="height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--ink);font-size:14px;outline:0"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)">{{ t.phone }}<input value="{{ F.phone }}" onChange="{{ F.onPhone }}" placeholder="+998" style="height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--ink);font-size:14px;outline:0"></label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)">{{ t.dueDate }}<input type="date" value="{{ F.due }}" onChange="{{ F.onDue }}" style="height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--ink);font-size:14px;outline:0"></label>
+          </div>
+        </sc-if>
+        <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)">{{ t.colDate }}<input type="date" value="{{ F.date }}" onChange="{{ F.onDate }}" style="height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink);font-size:14px;outline:0"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)">{{ t.note }}<input value="{{ F.note }}" onChange="{{ F.onNote }}" placeholder="{{ F.notePh }}" style="height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--ink);font-size:14px;outline:0"></label>
+        </div>
+        <sc-if value="{{ F.isTx }}" hint-placeholder-val="{{ true }}">
+          <button onClick="{{ F.onAtt }}" style="display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border:1px dashed {{ F.attBd }};border-radius:10px;background:var(--surface2);color:{{ F.attColor }};font-size:13px;font-weight:600;cursor:pointer;text-align:left">
+            <span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">{{ F.attIcon }}</span>{{ F.attLabel }}
+          </button>
+        </sc-if>
+      </div>
+      <div style="display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line)">
+        <button onClick="{{ closeModal }}" style="flex:0 0 auto;height:46px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer">{{ t.cancel }}</button>
+        <button onClick="{{ F.onSave }}" style="flex:1;height:46px;border-radius:11px;border:0;background:{{ F.color }};color:#fff;font-size:15px;font-weight:650;cursor:pointer;opacity:{{ F.saveOp }}">{{ F.saveLabel }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTransfer }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:20px 22px 0;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:17px;font-weight:650">{{ T.title }}</span>
+        <button onClick="{{ closeModal }}" style="width:36px;height:36px;border:0;border-radius:10px;background:var(--surface2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">close</span></button>
+      </div>
+      <div style="padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)">{{ t.from }}
+          <select data-val="{{ T.from }}" value="{{ T.from }}" onChange="{{ T.onFrom }}" style="height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink);font-size:14px"><sc-for list="{{ T.opts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+        </label>
+        <button onClick="{{ T.swap }}" style="align-self:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;margin:-6px 0"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">swap_vert</span></button>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)">{{ t.to }}
+          <select data-val="{{ T.to }}" value="{{ T.to }}" onChange="{{ T.onTo }}" style="height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--surface);color:var(--ink);font-size:14px"><sc-for list="{{ T.opts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)">{{ t.amount }}
+          <div style="display:flex;align-items:center;gap:8px;height:54px;border:1px solid var(--line);border-radius:10px;padding:0 14px"><input value="{{ T.amt }}" onChange="{{ T.onAmt }}" placeholder="0" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:24px;font-weight:650"><span style="font-size:14px;color:var(--muted)">{{ T.curFrom }}</span></div>
+        </label>
+        <sc-if value="{{ T.isEx }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--info-bg)">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--info)"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1">currency_exchange</span>{{ t.exchangeTitle }}</div>
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink)">{{ t.rateLbl }}
+              <div style="display:flex;align-items:center;gap:6px;height:38px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--surface);width:150px"><input value="{{ T.rate }}" onChange="{{ T.onRate }}" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:14px;font-weight:600"><span style="color:var(--muted);font-size:12px">UZS</span></div>
+            </label>
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">{{ t.credited }}</span><span style="font-weight:700">{{ T.recvStr }}</span></div>
+          </div>
+        </sc-if>
+        <span style="font-size:12px;color:{{ T.warnColor }}">{{ T.hint }}</span>
+      </div>
+      <div style="display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line)">
+        <button onClick="{{ closeModal }}" style="height:46px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer">{{ t.cancel }}</button>
+        <button onClick="{{ T.onSave }}" style="flex:1;height:46px;border-radius:11px;border:0;background:var(--primary);color:var(--on-primary);font-size:15px;font-weight:650;cursor:pointer;opacity:{{ T.saveOp }}">{{ T.saveLabel }}</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:20px 22px 0;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:17px;font-weight:650">{{ P.title }}</span>
+        <button onClick="{{ closeModal }}" style="width:36px;height:36px;border:0;border-radius:10px;background:var(--surface2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Outlined';font-size:20px;line-height:1">close</span></button>
+      </div>
+      <div style="padding:18px 22px 22px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--surface2);font-size:13px"><span style="font-weight:600">{{ P.name }}</span><span style="color:var(--muted)">{{ t.remaining }} <span style="color:var(--ink);font-weight:650">{{ P.remStr }}</span></span></div>
+        <div style="display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--primary);padding-bottom:8px">
+          <input value="{{ P.amt }}" onChange="{{ P.onAmt }}" placeholder="0" style="flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:34px;font-weight:650;padding:0">
+          <span style="font-size:15px;color:var(--muted);font-weight:600">{{ P.cur }}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <sc-for list="{{ P.quick }}" as="q" hint-placeholder-count="3">
+            <button onClick="{{ q.onClick }}" style="height:30px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer">{{ q.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:12px;font-weight:600;color:var(--muted)">{{ P.accLabel }}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ P.accChips }}" as="o" hint-placeholder-count="3">
+              <button onClick="{{ o.onClick }}" style="height:34px;padding:0 12px;border:1px solid {{ o.bd }};border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line)">
+        <button onClick="{{ closeModal }}" style="height:46px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer">{{ t.cancel }}</button>
+        <button onClick="{{ P.onSave }}" style="flex:1;height:46px;border-radius:11px;border:0;background:var(--primary);color:var(--on-primary);font-size:15px;font-weight:650;cursor:pointer">{{ t.savePayment }}</button>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:50%;bottom:{{ toastBottom }};transform:translateX(-50%);background:#0F1B24;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:30;max-width:calc(100% - 32px);animation:cfToast .2s ease-out">
+    <span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1;color:#3FC690">check_circle</span>{{ toast }}
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;ru&quot;,&quot;uz&quot;,&quot;en&quot;],&quot;default&quot;:&quot;ru&quot;,&quot;tsType&quot;:&quot;'ru'|'uz'|'en'&quot;,&quot;label&quot;:&quot;Language&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'mobile'&quot;,&quot;label&quot;:&quot;Viewport&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;emerald&quot;,&quot;navy&quot;],&quot;default&quot;:&quot;emerald&quot;,&quot;tsType&quot;:&quot;'emerald'|'navy'&quot;}}">
+const TODAY='2026-11-23', NB='\u00A0';
+const sp=n=>Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+const D=s=>new Date(s+'T12:00:00');
+const dd=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const hc=h=>'oklch(0.62 0.12 '+h+')';
+const ini=n=>n.replace(/LLC|Supplies/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const S={
+n_dash:['Dashboard','Главная','Bosh sahifa'],n_in:['Income','Доходы','Daromadlar'],n_out:['Expenses','Расходы','Xarajatlar'],n_debts:['Debts','Долги','Qarzlar'],n_accounts:['Accounts','Счета','Hisoblar'],n_contacts:['Contacts','Контакты','Kontaktlar'],n_reports:['Reports','Отчёты','Hisobotlar'],n_settings:['Settings','Настройки','Sozlamalar'],
+greeting:['Good morning, Jasur','Доброе утро, Жасур','Xayrli tong, Jasur'],accountsTitle:['Accounts and wallets','Счета и кошельки','Hisoblar va hamyonlar'],todayLong:['Monday, 23 November 2026','Понедельник, 23 ноября 2026','Dushanba, 23-noyabr, 2026'],debtsSub:['Track money lent and borrowed','Учёт выданных и взятых в долг денег','Berilgan va olingan qarzlar hisobi'],allBiz:['All businesses','Все бизнесы','Barcha bizneslar'],businesses:['Businesses','Бизнесы','Bizneslar'],roleOwner:['Owner','Владелец','Egasi'],newEntry:['New entry','Новая запись','Yangi yozuv'],
+totalBalance:['Total balance · {n} accounts','Общий баланс · счетов: {n}','Umumiy balans · {n} ta hisob'],cashU:['Cash (UZS)','Наличные (UZS)','Naqd (UZS)'],bankU:['Bank & cards (UZS)','Банк и карты (UZS)','Bank va kartalar (UZS)'],heldUsd:['Held in USD','В долларах','Dollarda'],rate:['Rate','Курс','Kurs'],
+netProfitMonth:['Net profit · November','Чистая прибыль · ноябрь','Sof foyda · noyabr'],vsOct:['vs Oct','к окт.','okt.ga nisbatan'],profitMargin:['Profit margin','Рентабельность','Rentabellik'],october:['October','Октябрь','Oktabr'],
+incomeMonth:['Income this month','Доходы за месяц','Shu oy daromadi'],expMonth:['Expenses this month','Расходы за месяц','Shu oy xarajati'],vsOctober:['vs October','к октябрю','oktabrga nisbatan'],vsOctLower:['vs October · lower','к октябрю · меньше','oktabrga nisbatan · kamroq'],owedToMe:['Owed to me','Мне должны','Menga qarzdorlar'],iOwe:['I owe','Я должен','Mening qarzlarim'],overdueV:['Overdue {v}','Просрочено {v}','Muddati o‘tgan {v}'],debtors:['{n} debtors','Должников: {n}','{n} ta qarzdor'],creditors:['{n} creditors','Кредиторов: {n}','{n} ta kreditor'],
+cashFlow:['Cash flow','Денежный поток','Pul oqimi'],millionUzs:['Million UZS · all businesses','Млн UZS · все бизнесы','Mln UZS · barcha bizneslar'],income:['Income','Доходы','Daromad'],expenses:['Expenses','Расходы','Xarajatlar'],flowTip:['{m} · income {i}M, expenses {o}M UZS','{m} · доходы {i} млн, расходы {o} млн UZS','{m} · daromad {i} mln, xarajat {o} mln UZS'],monthsN:['{n}M','{n} мес','{n} oy'],gridM:['{n}M','{n} млн','{n} mln'],
+dueWeek:['Due this week','Платежи на этой неделе','Shu haftadagi to‘lovlar'],weekRange:['23 – 29 Nov','23 – 29 ноя','23 – 29 noy'],recurringBiz:['Recurring · {b}','Регулярный · {b}','Doimiy · {b}'],owesYou:['Owes you','Должен вам','Sizga qarzdor'],youOwe:['You owe','Вы должны','Siz qarzdorsiz'],today:['Today','Сегодня','Bugun'],tomorrow:['Tomorrow','Завтра','Ertaga'],inDays:['In {n} days','Через {n} дн.','{n} kundan so‘ng'],
+recentTx:['Recent transactions','Последние операции','So‘nggi operatsiyalar'],viewAll:['View all','Смотреть все','Barchasi'],byBusiness:['By business','По бизнесам','Bizneslar bo‘yicha'],report:['Report','Отчёт','Hisobot'],margin:['Margin','Маржа','Marja'],
+totInc:['Total income · {r}','Итого доходов · {r}','Jami daromad · {r}'],totExp:['Total expenses · {r}','Итого расходов · {r}','Jami xarajat · {r}'],r_today:['today','сегодня','bugun'],r_7d:['last 7 days','за 7 дней','so‘nggi 7 kun'],r_month:['this month','за этот месяц','shu oy'],r_all:['all time','за всё время','butun davr'],
+opt_today:['Today','Сегодня','Bugun'],opt_7d:['Last 7 days','Последние 7 дней','So‘nggi 7 kun'],opt_month:['This month','Этот месяц','Shu oy'],opt_all:['All time','Всё время','Butun davr'],
+entries:['{n} entries','Записей: {n}','{n} ta yozuv'],usdAt:['{u} UZS + {d} USD at {r}','{u} UZS + {d} USD по курсу {r}','{u} UZS + {d} USD, kurs {r}'],addIncome:['Add income','Добавить доход','Daromad qo‘shish'],addExpense:['Add expense','Добавить расход','Xarajat qo‘shish'],allCats:['All categories','Все категории','Barcha toifalar'],
+byCategory:['By category','По категориям','Toifalar bo‘yicha'],nov2026:['November 2026','Ноябрь 2026','Noyabr 2026'],total:['Total','Итого','Jami'],recurringExp:['Recurring expenses','Регулярные расходы','Doimiy xarajatlar'],reminders:['Reminders','Напоминания','Eslatmalar'],monthly:['Monthly · {b}','Ежемесячно · {b}','Har oy · {b}'],nx_today:['today','сегодня','bugun'],nx_tomorrow:['tomorrow','завтра','ertaga'],nx_in:['in {n} days','через {n} дн.','{n} kundan so‘ng'],
+remOff:['Reminder off · {t}','Напоминание выключено · {t}','Eslatma o‘chirildi · {t}'],remOn:['Reminder on · 1 day before: {t}','Напоминание за 1 день: {t}','Eslatma 1 kun oldin: {t}'],
+searchTx:['Search description, contact, note','Поиск по описанию, контакту, заметке','Tavsif, kontakt yoki izoh bo‘yicha qidirish'],colDate:['Date','Дата','Sana'],colDesc:['Description','Описание','Tavsif'],colCat:['Category','Категория','Toifa'],colBiz:['Business','Бизнес','Biznes'],colAcc:['Account','Счёт','Hisob'],colAmt:['Amount','Сумма','Summa'],noEntries:['No entries match these filters.','Нет записей по этим фильтрам.','Bu filtrlar bo‘yicha yozuvlar yo‘q.'],totalColon:['Total:','Итого:','Jami:'],
+openN:['{n} open','Открыто: {n}','{n} ta ochiq'],uzsOverdue:['{v} UZS overdue','{v} UZS просрочено','{v} UZS muddati o‘tgan'],nothingOverdue:['Nothing overdue','Просрочек нет','Muddati o‘tganlar yo‘q'],
+st_all:['All','Все','Barchasi'],st_overdue:['Overdue','Просрочен','Muddati o‘tgan'],st_partial:['Partially paid','Частично оплачен','Qisman to‘langan'],st_active:['Active','Активен','Faol'],st_paid:['Paid','Оплачен','To‘langan'],
+searchDebt:['Search person or company','Поиск по имени или компании','Shaxs yoki kompaniyani qidirish'],newDebt:['New debt','Новый долг','Yangi qarz'],payment:['Payment','Платёж','To‘lov'],noDebts:['No debts in this view.','Здесь нет долгов.','Bu yerda qarzlar yo‘q.'],pctOf:['{p} of {a}','{p} из {a}','{a} dan {p}'],
+settled:['Settled','Погашен','Yopilgan'],daysOverdue:['{n} days overdue','Просрочен на {n} дн.','{n} kun kechikkan'],dueToday:['Due today','Срок сегодня','Muddati bugun'],dueTomorrow:['Due tomorrow','Срок завтра','Muddati ertaga'],dueIn:['Due in {n} days','Срок через {n} дн.','Muddatigacha {n} kun'],
+ty_Client:['Client','Клиент','Mijoz'],ty_Supplier:['Supplier','Поставщик','Yetkazib beruvchi'],ty_Partner:['Partner','Партнёр','Hamkor'],
+recordPayment:['Record payment','Внести платёж','To‘lovni kiritish'],sendReminder:['Send reminder','Напомнить','Eslatma yuborish'],markPaid:['Mark as paid','Отметить оплаченным','To‘langan deb belgilash'],remaining:['Remaining','Остаток','Qoldiq'],paid:['Paid','Оплачено','To‘langan'],originalAmt:['Original amount','Исходная сумма','Asl summa'],dateGiven:['Date given','Дата выдачи','Berilgan sana'],dueDate:['Due date','Срок возврата','Qaytarish muddati'],status:['Status','Статус','Holat'],note:['Note','Заметка','Izoh'],payHistory:['Payment history','История платежей','To‘lovlar tarixi'],
+reminderSent:['Reminder sent','Напоминание отправлено','Eslatma yuborildi'],payReceived:['Payment received','Платёж получен','To‘lov olindi'],payMade:['Payment made','Платёж отправлен','To‘lov qilindi'],moneyLent:['Money lent','Выдано в долг','Qarzga berildi'],moneyBorrowed:['Money borrowed','Взято в долг','Qarzga olindi'],becameOverdue:['Became overdue','Долг просрочен','Muddati o‘tdi'],duePassed:['Due date passed','Срок возврата истёк','Qaytarish muddati tugadi'],smsTo:['SMS to {p}','SMS на {p}','{p} raqamiga SMS'],
+totalAll:['Total in all accounts · rate','Всего на счетах · курс','Barcha hisoblarda jami · kurs'],transfer:['Transfer','Перевод','O‘tkazma'],exchangeBtn:['Exchange UZS ↔ USD','Обмен UZS ↔ USD','Ayirboshlash UZS ↔ USD'],transfersEx:['Transfers and exchanges','Переводы и обмены','O‘tkazmalar va ayirboshlashlar'],exchangeAt:['Exchange at {r}','Обмен по курсу {r}','{r} kursida ayirboshlash'],ofTotal:['{p}% of total','{p}% от общей суммы','umumiy summaning {p}%'],
+k_Cash:['Cash','Наличные','Naqd'],k_Bank:['Bank','Банк','Bank'],k_Card:['Card','Карта','Karta'],
+p_month:['This month','Этот месяц','Shu oy'],p_last:['Last month','Прошлый месяц','O‘tgan oy'],p_q:['Q4 2026','4 квартал 2026','2026, 4-chorak'],p_ytd:['Year to date','С начала года','Yil boshidan'],
+pf_month:['1 – 30 Nov 2026','1 – 30 ноя 2026','1 – 30 noy 2026'],pf_last:['1 – 31 Oct 2026','1 – 31 окт 2026','1 – 31 okt 2026'],pf_q:['1 Oct – 30 Nov 2026','1 окт – 30 ноя 2026','1 okt – 30 noy 2026'],pf_ytd:['1 Jan – 30 Nov 2026','1 янв – 30 ноя 2026','1 yan – 30 noy 2026'],
+exportPdf:['Export PDF','Экспорт в PDF','PDF’ga eksport'],exportXls:['Export Excel','Экспорт в Excel','Excel’ga eksport'],exporting:['Exporting P&L · {p}','Экспорт отчёта о прибылях · {p}','Foyda va zarar hisoboti eksporti · {p}'],pnl:['Profit and loss','Прибыли и убытки','Foyda va zarar'],totalIncome:['Total income','Итого доходы','Jami daromad'],totalExpenses:['Total expenses','Итого расходы','Jami xarajatlar'],netProfit:['Net profit','Чистая прибыль','Sof foyda'],compareBiz:['Comparison by business','Сравнение по бизнесам','Bizneslar bo‘yicha taqqoslash'],profit:['Profit','Прибыль','Foyda'],revenue:['Revenue','Выручка','Tushum'],
+ct_all:['All','Все','Barchasi'],ct_Client:['Clients','Клиенты','Mijozlar'],ct_Supplier:['Suppliers','Поставщики','Yetkazib beruvchilar'],ct_Partner:['Partners','Партнёры','Hamkorlar'],txns:['{n} transactions · {d}','Операций: {n} · {d}','{n} ta operatsiya · {d}'],
+bizBranches:['Businesses and branches','Бизнесы и филиалы','Bizneslar va filiallar'],currencies:['Currencies','Валюты','Valyutalar'],baseCur:['UZS · base currency','UZS · основная валюта','UZS · asosiy valyuta'],defRate:['Default exchange rate (1 USD)','Курс по умолчанию (1 USD)','Standart kurs (1 USD)'],rateHint:['Used for totals and as the default in exchange entries.','Используется для итогов и по умолчанию при обмене валют.','Jami summalar va ayirboshlashda standart sifatida ishlatiladi.'],categories:['Categories','Категории','Toifalar'],team:['Team and roles','Команда и роли','Jamoa va rollar'],
+role_Owner:['Owner','Владелец','Egasi'],role_Accountant:['Accountant','Бухгалтер','Buxgalter'],role_Cashier:['Cashier','Кассир','Kassir'],
+whatAdd:['What do you want to add?','Что добавить?','Nima qo‘shmoqchisiz?'],fab_in:['Sales, services, rent','Продажи, услуги, аренда','Savdo, xizmatlar, ijara'],fab_out:['Purchases, salaries, bills','Закупки, зарплаты, счета','Xaridlar, maoshlar, to‘lovlar'],fab_debt:['Money lent or borrowed','Выданные или взятые в долг деньги','Berilgan yoki olingan qarz'],incomeOne:['Income','Доход','Daromad'],expenseOne:['Expense','Расход','Xarajat'],debtOne:['Debt','Долг','Qarz'],owedToMeS:['Owed to me','Мне должны','Menga qarzdor'],iOweS:['I owe','Я должен','Men qarzdorman'],
+personCo:['Person or company','Человек или компания','Shaxs yoki kompaniya'],phone:['Phone','Телефон','Telefon'],ph_in:['e.g. Daily sales','напр. Дневная выручка','masalan, Kunlik savdo'],ph_out:['e.g. Fabric from Orient Textile','напр. Ткань от Orient Textile','masalan, Orient Textile’dan mato'],ph_debt:['What was it for?','За что?','Nima uchun?'],
+attach:['Attach receipt photo (optional)','Прикрепить фото чека (необязательно)','Chek rasmini biriktirish (ixtiyoriy)'],attached:['receipt_2311.jpg · tap to remove','receipt_2311.jpg · нажмите, чтобы убрать','receipt_2311.jpg · olib tashlash uchun bosing'],saveDebt:['Save debt','Сохранить долг','Qarzni saqlash'],saveIncome:['Save income','Сохранить доход','Daromadni saqlash'],saveExpense:['Save expense','Сохранить расход','Xarajatni saqlash'],cancel:['Cancel','Отмена','Bekor qilish'],
+transferTitle:['Transfer between accounts','Перевод между счетами','Hisoblar o‘rtasida o‘tkazma'],exchangeTitle:['Currency exchange','Обмен валюты','Valyuta ayirboshlash'],from:['From','Откуда','Qayerdan'],to:['To','Куда','Qayerga'],amount:['Amount','Сумма','Summa'],rateLbl:['Rate · 1 USD =','Курс · 1 USD =','Kurs · 1 USD ='],credited:['Credited to destination','Будет зачислено','Hisobga tushadi'],chooseTwo:['Choose two different accounts','Выберите два разных счёта','Ikki xil hisobni tanlang'],notEnough:['Not enough funds in {a}','Недостаточно средств: {a}','Mablag‘ yetarli emas: {a}'],available:['Available: {v}','Доступно: {v}','Mavjud: {v}'],exchange:['Exchange','Обменять','Ayirboshlash'],
+payRecvTitle:['Record payment received','Внести полученный платёж','Olingan to‘lovni kiritish'],payMadeTitle:['Record payment made','Внести отправленный платёж','Qilingan to‘lovni kiritish'],fullAmt:['Full amount','Вся сумма','To‘liq summa'],half:['Half','Половина','Yarmi'],receivedInto:['Received into','Зачислить на','Qabul qilingan hisob'],paidFrom:['Paid from','Оплачено с','To‘langan hisob'],savePayment:['Save payment','Сохранить платёж','To‘lovni saqlash'],
+more:['More','Ещё','Yana'],home:['Home','Главная','Asosiy'],wallets:['Wallets','Кошельки','Hamyonlar'],newContact:['New contact','Новый контакт','Yangi kontakt'],
+t_debtRec:['Debt recorded · {v}','Долг записан · {v}','Qarz yozildi · {v}'],t_incSaved:['Income of {v} saved to {a}','Доход {v} зачислен: {a}','{v} daromad saqlandi: {a}'],t_expSaved:['Expense of {v} saved from {a}','Расход {v} списан: {a}','{v} xarajat saqlandi: {a}'],t_exchanged:['Exchanged {a} → {b}','Обмен выполнен: {a} → {b}','Ayirboshlandi: {a} → {b}'],t_transferred:['Transferred {v} to {a}','Переведено {v} на {a}','{v} o‘tkazildi: {a}'],t_payRec:['Payment of {v} recorded','Платёж {v} записан','{v} to‘lov yozildi'],t_settled:[' — debt settled',' — долг погашен',' — qarz yopildi'],t_markedPaid:['{n} marked as paid','{n}: отмечено как оплачено','{n} to‘langan deb belgilandi'],t_reminder:['Reminder sent to {n} · {p}','Напоминание отправлено: {n} · {p}','Eslatma yuborildi: {n} · {p}'],
+c_sales:['Sales','Продажи','Savdo'],c_services:['Services','Услуги','Xizmatlar'],c_rent:['Rent','Аренда','Ijara'],c_other:['Other','Прочее','Boshqa'],c_salaries:['Salaries','Зарплаты','Maoshlar'],c_purchases:['Purchases','Закупки','Xaridlar'],c_taxes:['Taxes','Налоги','Soliqlar'],c_utilities:['Utilities','Коммунальные','Kommunal'],c_transport:['Transport','Транспорт','Transport'],c_marketing:['Marketing','Маркетинг','Marketing']};
+const TT={
+'Daily sales — Moda Butik':['Дневная выручка — Moda Butik','Kunlik savdo — Moda Butik'],'Fabric & stock — Orient Textile':['Ткань и товар — Orient Textile','Mato va tovar — Orient Textile'],'Café revenue':['Выручка кафе','Kafe tushumi'],'Wholesale order — Dilnoza Trade LLC':['Оптовый заказ — Dilnoza Trade LLC','Ulgurji buyurtma — Dilnoza Trade LLC'],'Coffee beans & milk':['Кофе и молоко','Qahva donlari va sut'],'Card sales — Moda Butik':['Продажи по карте — Moda Butik','Karta orqali savdo — Moda Butik'],'Delivery fuel':['Топливо для доставки','Yetkazib berish uchun yoqilg‘i'],'Storage rental — Orient Textile':['Аренда склада — Orient Textile','Ombor ijarasi — Orient Textile'],'Instagram ads':['Реклама в Instagram','Instagram reklamasi'],'Catering — corporate lunch':['Кейтеринг — корпоративный обед','Keytering — korporativ tushlik'],'Online order payout':['Выплата за онлайн-заказы','Onlayn buyurtmalar to‘lovi'],'Packaging supplies':['Упаковочные материалы','Qadoqlash materiallari'],'Hangers & display racks':['Вешалки и стойки','Ilgichlar va vitrinalar'],'Wholesale — Aziz Karimov':['Опт — Aziz Karimov','Ulgurji — Aziz Karimov'],'Electricity — warehouse':['Электричество — склад','Elektr energiyasi — ombor'],'Quarterly VAT':['НДС за квартал','Choraklik QQS'],'Tailoring & alterations':['Пошив и подгонка','Tikish va moslashtirish'],'Salary advances — café staff':['Аванс — персонал кафе','Avans — kafe xodimlari'],'Kiosk sublease':['Субаренда киоска','Kiosk subijarasi'],'Used equipment resale':['Продажа б/у оборудования','Ishlatilgan uskunalar sotuvi'],'Gas & water':['Газ и вода','Gaz va suv'],'Internet & POS fees':['Интернет и POS-терминал','Internet va POS to‘lovlari'],'Shop rent — Chilonzor':['Аренда магазина — Чиланзар','Do‘kon ijarasi — Chilonzor'],'Taxi & courier':['Такси и курьер','Taksi va kuryer'],'Warehouse rent':['Аренда склада','Ombor ijarasi'],'Wholesale order — Malika Yusupova':['Оптовый заказ — Malika Yusupova','Ulgurji buyurtma — Malika Yusupova'],'Salaries — October':['Зарплаты — октябрь','Maoshlar — oktabr'],'Electricity — Bodom Café':['Электричество — Bodom Café','Elektr energiyasi — Bodom Café'],'Salaries — all staff':['Зарплаты — весь персонал','Maoshlar — barcha xodimlar'],
+'Wholesale consignment — winter stock':['Оптовая партия — зимний товар','Ulgurji partiya — qishki tovar'],'Goods on credit — jackets and coats':['Товар в долг — куртки и пальто','Nasiyaga tovar — kurtka va paltolar'],'Catering for family event':['Кейтеринг на семейное торжество','Oilaviy tadbir uchun keytering'],'Wholesale order balance':['Остаток по оптовому заказу','Ulgurji buyurtma qoldig‘i'],'Short-term loan':['Краткосрочный займ','Qisqa muddatli qarz'],'Fabric delivery, invoice #OT-2214':['Поставка ткани, счёт №OT-2214','Mato yetkazib berish, hisob-faktura №OT-2214'],'Loan for café equipment':['Займ на оборудование кафе','Kafe uskunalari uchun qarz'],'Bread and pastry deliveries — October':['Поставки хлеба и выпечки — октябрь','Non va pishiriqlar yetkazib berish — oktabr'],'Short-term loan for stock purchase':['Займ на закупку товара','Tovar xaridi uchun qarz'],'Packaging materials':['Упаковочные материалы','Qadoqlash materiallari'],'Bank transfer':['Банковский перевод','Bank o‘tkazmasi'],'Cash':['Наличными','Naqd pul'],'Marked as paid':['Отмечено как оплачено','To‘langan deb belgilandi'],
+'Main cash register':['Основная касса','Asosiy kassa'],'Café cash box':['Касса кафе','Kafe kassasi'],'Kapitalbank current account':['Расчётный счёт Kapitalbank','Kapitalbank hisob raqami'],'Uzcard business card':['Бизнес-карта Uzcard','Uzcard biznes kartasi'],'USD cash safe':['Сейф с долларами','Dollar seyfi'],'All businesses':['Все бизнесы','Barcha bizneslar'],
+'Clothing shop · Chilonzor':['Магазин одежды · Чиланзар','Kiyim do‘koni · Chilonzor'],'Wholesale storage · Sergeli':['Оптовый склад · Сергели','Ulgurji ombor · Sergeli'],'Café · Yunusobod':['Кафе · Юнусабад','Kafe · Yunusobod'],
+'Full access · all businesses':['Полный доступ · все бизнесы','To‘liq kirish · barcha bizneslar'],'Entries, debts & reports · no settings':['Записи, долги и отчёты · без настроек','Yozuvlar, qarzlar va hisobotlar · sozlamalarsiz'],'Bodom Café only · add income & expenses':['Только Bodom Café · доходы и расходы','Faqat Bodom Café · daromad va xarajat kiritish']};
+const MONS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ru:['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],uz:['yan','fev','mar','apr','may','iyn','iyl','avg','sen','okt','noy','dek']};
+const WDS={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ru:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],uz:['Ya','Du','Se','Ch','Pa','Ju','Sh']};
+let LG='ru',LI=1;
+const tt=k=>(S[k]||[k,k,k])[LI];
+const fm=(k,o)=>tt(k).replace(/\{(\w+)\}/g,(_,x)=>o[x]);
+const tx=s=>LI===0||!TT[s]?s:TT[s][LI-1];
+const dShort=s=>{const x=D(s);return x.getDate()+' '+MONS[LG][x.getMonth()]};
+const dLong=s=>{const x=D(s);return x.getDate()+' '+MONS[LG][x.getMonth()]+' '+x.getFullYear()};
+const BIZ={moda:{name:'Moda Butik',sub:'Clothing shop · Chilonzor',hue:160},ombor:{name:'Sergeli Warehouse',sub:'Wholesale storage · Sergeli',hue:250},cafe:{name:'Bodom Café',sub:'Café · Yunusobod',hue:60}};
+const CATS={in:['sales','services','rent','other'],out:['rent','salaries','purchases','taxes','utilities','transport','marketing','other']};
+const catName=k=>tt('c_'+k);
+const CH={salaries:160,purchases:250,rent:70,taxes:300,utilities:200,transport:30,marketing:350,other:110,sales:160,services:250};
+const KIND_ICON={Cash:'payments',Bank:'account_balance',Card:'credit_card'};
+const ACCS=[
+ {id:'cash1',name:'Main cash register',kind:'Cash',biz:'Moda Butik',cur:'UZS',bal:18450000,num:''},
+ {id:'cafecash',name:'Café cash box',kind:'Cash',biz:'Bodom Café',cur:'UZS',bal:4320000,num:''},
+ {id:'bank',name:'Kapitalbank current account',kind:'Bank',biz:'All businesses',cur:'UZS',bal:64780000,num:'•••• 4021'},
+ {id:'uzcard',name:'Uzcard business card',kind:'Card',biz:'Moda Butik',cur:'UZS',bal:9150000,num:'•••• 7714'},
+ {id:'usdcash',name:'USD cash safe',kind:'Cash',biz:'Sergeli Warehouse',cur:'USD',bal:6200,num:''},
+ {id:'visa',name:'Hamkorbank Visa',kind:'Card',biz:'All businesses',cur:'USD',bal:2840,num:'•••• 3390'}];
+const T=(id,type,date,title,cat,biz,acc,amt,cur,att)=>({id,type,date,title,cat,biz,acc,amt,cur:cur||'UZS',att:!!att});
+const TXS=[
+ T('t1','in','2026-11-23','Daily sales — Moda Butik','sales','moda','cash1',6840000,0,1),
+ T('t2','out','2026-11-23','Fabric & stock — Orient Textile','purchases','moda','bank',12400000,0,1),
+ T('t3','in','2026-11-23','Café revenue','sales','cafe','cafecash',2150000),
+ T('t4','in','2026-11-22','Wholesale order — Dilnoza Trade LLC','sales','ombor','bank',18600000,0,1),
+ T('t5','out','2026-11-22','Coffee beans & milk','purchases','cafe','cafecash',1860000,0,1),
+ T('t6','in','2026-11-22','Card sales — Moda Butik','sales','moda','uzcard',4920000),
+ T('t7','out','2026-11-22','Delivery fuel','transport','ombor','cash1',420000),
+ T('t8','in','2026-11-21','Storage rental — Orient Textile','rent','ombor','bank',5500000),
+ T('t9','out','2026-11-21','Instagram ads','marketing','moda','uzcard',950000),
+ T('t10','in','2026-11-21','Catering — corporate lunch','services','cafe','bank',3750000),
+ T('t11','in','2026-11-20','Online order payout','sales','moda','visa',640,'USD'),
+ T('t12','out','2026-11-20','Packaging supplies','purchases','cafe','cafecash',640000),
+ T('t13','out','2026-11-20','Hangers & display racks','purchases','moda','visa',380,'USD',1),
+ T('t14','in','2026-11-20','Daily sales — Moda Butik','sales','moda','cash1',5310000),
+ T('t15','in','2026-11-19','Wholesale — Aziz Karimov','sales','ombor','usdcash',1850,'USD',1),
+ T('t16','out','2026-11-19','Electricity — warehouse','utilities','ombor','bank',1150000,0,1),
+ T('t17','out','2026-11-18','Quarterly VAT','taxes','moda','bank',6200000,0,1),
+ T('t18','in','2026-11-18','Café revenue','sales','cafe','cafecash',1980000),
+ T('t19','in','2026-11-17','Tailoring & alterations','services','moda','cash1',760000),
+ T('t20','out','2026-11-15','Salary advances — café staff','salaries','cafe','cafecash',4500000),
+ T('t21','in','2026-11-15','Kiosk sublease','rent','cafe','bank',2400000),
+ T('t22','in','2026-11-14','Used equipment resale','other','ombor','cash1',1150000),
+ T('t23','out','2026-11-12','Gas & water','utilities','cafe','uzcard',870000),
+ T('t24','in','2026-11-12','Daily sales — Moda Butik','sales','moda','cash1',7240000),
+ T('t25','out','2026-11-10','Internet & POS fees','utilities','moda','uzcard',650000),
+ T('t26','out','2026-11-05','Shop rent — Chilonzor','rent','moda','bank',8500000,0,1),
+ T('t27','out','2026-11-03','Taxi & courier','transport','cafe','cash1',210000),
+ T('t28','out','2026-11-01','Warehouse rent','rent','ombor','bank',6000000,0,1),
+ T('t29','in','2026-10-30','Wholesale order — Malika Yusupova','sales','ombor','bank',14300000),
+ T('t30','out','2026-10-28','Salaries — October','salaries','moda','bank',38400000),
+ T('t31','in','2026-10-27','Daily sales — Moda Butik','sales','moda','cash1',6120000),
+ T('t32','out','2026-10-25','Shop rent — Chilonzor','rent','moda','bank',8500000)];
+const H=(date,amt,acc,note)=>({kind:'pay',date,amt,acc,note});
+const DEBTS=[
+ {id:'d1',dir:'recv',name:'Dilnoza Trade LLC',phone:'+998 71 200 33 44',type:'Client',amt:25000000,cur:'UZS',given:'2026-08-01',due:'2026-11-15',note:'Wholesale consignment — winter stock',hist:[H('2026-08-28',8000000,'bank','Bank transfer'),H('2026-09-30',5550000,'bank'),H('2026-10-29',4000000,'cash1','Cash')]},
+ {id:'d2',dir:'recv',name:'Aziz Karimov',phone:'+998 90 123 45 67',type:'Client',amt:12000000,cur:'UZS',given:'2026-09-10',due:'2026-11-30',note:'Goods on credit — jackets and coats',hist:[H('2026-10-05',4000000,'cash1'),H('2026-11-02',3000000,'uzcard')]},
+ {id:'d3',dir:'recv',name:'Rustam Aliyev',phone:'+998 93 456 78 90',type:'Client',amt:3500000,cur:'UZS',given:'2026-10-26',due:'2026-11-26',note:'Catering for family event',hist:[]},
+ {id:'d4',dir:'recv',name:'Malika Yusupova',phone:'+998 97 711 22 09',type:'Client',amt:1200,cur:'USD',given:'2026-11-04',due:'2026-12-20',note:'Wholesale order balance',hist:[H('2026-11-18',200,'usdcash')]},
+ {id:'d5',dir:'recv',name:'Sardor Toshmatov',phone:'+998 99 300 14 15',type:'Client',amt:850000,cur:'UZS',given:'2026-09-01',due:'2026-10-01',note:'Short-term loan',hist:[H('2026-09-28',850000,'cash1')]},
+ {id:'d6',dir:'pay',name:'Orient Textile LLC',phone:'+998 71 150 60 70',type:'Supplier',amt:32000000,cur:'UZS',given:'2026-10-01',due:'2026-12-05',note:'Fabric delivery, invoice #OT-2214',hist:[H('2026-10-20',7000000,'bank'),H('2026-11-10',5000000,'bank')]},
+ {id:'d7',dir:'pay',name:'Bekzod Nazarov',phone:'+998 90 555 21 21',type:'Partner',amt:3000,cur:'USD',given:'2026-07-15',due:'2027-01-15',note:'Loan for café equipment',hist:[]},
+ {id:'d8',dir:'pay',name:'Samarqand Non Supplies',phone:'+998 66 233 40 50',type:'Supplier',amt:3200000,cur:'UZS',given:'2026-10-18',due:'2026-11-18',note:'Bread and pastry deliveries — October',hist:[]},
+ {id:'d9',dir:'pay',name:'Akmal Rashidov',phone:'+998 94 610 77 88',type:'Partner',amt:6500000,cur:'UZS',given:'2026-10-25',due:'2026-11-25',note:'Short-term loan for stock purchase',hist:[]},
+ {id:'d10',dir:'pay',name:'Gulnora Ergasheva',phone:'+998 91 404 50 60',type:'Supplier',amt:2400000,cur:'UZS',given:'2026-08-10',due:'2026-09-10',note:'Packaging materials',hist:[H('2026-09-08',2400000,'bank')]}];
+const REC=[
+ {id:'r1',title:'Shop rent — Chilonzor',biz:'moda',amt:8500000,cur:'UZS',next:'2026-11-25',remind:true},
+ {id:'r2',title:'Electricity — Bodom Café',biz:'cafe',amt:1150000,cur:'UZS',next:'2026-11-27',remind:true},
+ {id:'r3',title:'Salaries — all staff',biz:'moda',amt:38400000,cur:'UZS',next:'2026-11-28',remind:true},
+ {id:'r4',title:'Warehouse rent',biz:'ombor',amt:6000000,cur:'UZS',next:'2026-12-01',remind:true},
+ {id:'r5',title:'Internet & POS fees',biz:'moda',amt:650000,cur:'UZS',next:'2026-12-10',remind:false}];
+const TRF=[
+ {date:'2026-11-21',from:'cash1',to:'bank',amt:15000000,cur:'UZS',recv:15000000,rcur:'UZS'},
+ {date:'2026-11-17',from:'usdcash',to:'bank',amt:1000,cur:'USD',recv:12650000,rcur:'UZS'},
+ {date:'2026-11-12',from:'bank',to:'uzcard',amt:5000000,cur:'UZS',recv:5000000,rcur:'UZS'},
+ {date:'2026-11-08',from:'bank',to:'visa',amt:25300000,cur:'UZS',recv:2000,rcur:'USD'}];
+const FLOW=[[11,118,96],[0,92,88],[1,97,84],[2,112,90],[3,121,95],[4,126,99],[5,119,102],[6,131,104],[7,138,108],[8,124,97],[9,128.9,101.2],[10,142.38,97.64]];
+const INC_M={sales:112450000,services:14830000,rent:10700000,other:4400000};
+const OUT_M={salaries:38400000,purchases:29800000,rent:14500000,taxes:6200000,utilities:3100000,transport:2400000,marketing:1900000,other:1340000};
+const BIZ_M={moda:[78200000,49100000],ombor:[31600000,22300000],cafe:[32580000,26240000]};
+const PER={month:{fi:1,fo:1},last:{fi:128.9/142.38,fo:101.2/97.64},q:{fi:271.28/142.38,fo:198.84/97.64},ytd:{fi:1331.28/142.38,fo:1065.84/97.64}};
+const CONTACTS=[
+ {name:'Dilnoza Trade LLC',type:'Client',phone:'+998 71 200 33 44',txn:24,last:'2026-11-22'},
+ {name:'Aziz Karimov',type:'Client',phone:'+998 90 123 45 67',txn:11,last:'2026-11-19'},
+ {name:'Malika Yusupova',type:'Client',phone:'+998 97 711 22 09',txn:6,last:'2026-11-18'},
+ {name:'Rustam Aliyev',type:'Client',phone:'+998 93 456 78 90',txn:3,last:'2026-10-26'},
+ {name:'Orient Textile LLC',type:'Supplier',phone:'+998 71 150 60 70',txn:31,last:'2026-11-23'},
+ {name:'Samarqand Non Supplies',type:'Supplier',phone:'+998 66 233 40 50',txn:18,last:'2026-11-16'},
+ {name:'Gulnora Ergasheva',type:'Supplier',phone:'+998 91 404 50 60',txn:5,last:'2026-09-08'},
+ {name:'Bekzod Nazarov',type:'Partner',phone:'+998 90 555 21 21',txn:4,last:'2026-07-15'},
+ {name:'Akmal Rashidov',type:'Partner',phone:'+998 94 610 77 88',txn:7,last:'2026-10-25'}];
+const USERS=[{name:'Jasur Rahimov',role:'Owner',access:'Full access · all businesses'},{name:'Nodira Saidova',role:'Accountant',access:'Entries, debts & reports · no settings'},{name:'Otabek Yuldashev',role:'Cashier',access:'Bodom Café only · add income & expenses'}];
+const seg=on=>({bg:on?'var(--surface)':'transparent',fg:on?'var(--ink)':'var(--muted)',sh:on?'0 1px 3px rgba(10,20,30,.14)':'none'});
+const chip=(on,c)=>{c=c||'var(--primary)';return {bg:on?'color-mix(in oklch, '+c+' 12%, var(--surface))':'var(--surface)',fg:on?c:'var(--ink)',bd:on?c:'var(--line)'}};
+const EMP={moda:[{id:'e1',name:'Dilshod Ergashev',role:'sales',sal:6500000},{id:'e2',name:'Zarina Qodirova',role:'seller',sal:4200000},{id:'e3',name:'Kamola Usmonova',role:'tailor',sal:4800000},{id:'e4',name:'Shahzoda Rasulova',role:'seller',sal:4200000}],ombor:[{id:'e5',name:'Sherzod Mirzayev',role:'whman',sal:6000000},{id:'e6',name:'Botir Xolmatov',role:'loader',sal:3800000},{id:'e7',name:'Ulugbek Tursunov',role:'driver',sal:4500000}],cafe:[{id:'e8',name:'Otabek Yuldashev',role:'cashier',sal:4000000},{id:'e9',name:'Nigora Abdullayeva',role:'cook',sal:5500000},{id:'e10',name:'Javohir Sobirov',role:'barista',sal:4200000}]};
+Object.assign(S,{employee:['Employee','Сотрудник','Xodim'],salaryOne:['Salary','Зарплата','Maosh'],advance:['Advance','Аванс','Avans'],perMonth:['{v} / mo','{v} / мес','{v} / oy'],pickEmp:['Choose who receives the payment','Выберите, кому выдаётся выплата','To‘lov kimga berilishini tanlang'],empPicked:['{k} for {n} · amount filled from salary','{k} для {n} · сумма подставлена из оклада','{n} uchun {k} · summa maoshdan olindi'],
+er_sales:['Sales manager','Менеджер по продажам','Savdo menejeri'],er_seller:['Seller','Продавец','Sotuvchi'],er_tailor:['Tailor','Портной','Tikuvchi'],er_whman:['Warehouse manager','Заведующий складом','Ombor mudiri'],er_loader:['Loader','Грузчик','Yuklovchi'],er_driver:['Driver','Водитель','Haydovchi'],er_cashier:['Cashier','Кассир','Kassir'],er_cook:['Cook','Повар','Oshpaz'],er_barista:['Barista','Бариста','Barista']});
+const payAmt=(e,k)=>k==='advance'?Math.round(e.sal*0.4/100000)*100000:e.sal;
+const PAGES={dash:'space_dashboard',in:'south_west',out:'north_east',debts:'handshake',accounts:'account_balance_wallet',contacts:'group',reports:'bar_chart',settings:'settings'};
+
+class Component extends DCLogic {
+  state={page:'dash',themeOverride:null,langOverride:null,cur:'UZS',months:12,w:window.innerWidth,txs:TXS,debts:DEBTS,accounts:ACCS,transfers:TRF,recurring:REC,rate:12650,rateInput:'12 650',modal:null,form:null,tf:null,pay:null,debtTab:'recv',debtStatus:'all',debtQ:'',debtId:null,fl:{in:{q:'',range:'month',cat:'all',biz:'all'},out:{q:'',range:'month',cat:'all',biz:'all'}},period:'month',ctType:'all',toast:null};
+  scrollRef=React.createRef();
+  componentDidMount(){this._r=()=>this.setState({w:window.innerWidth});window.addEventListener('resize',this._r);this.syncSel();}
+  syncSel(){requestAnimationFrame(()=>document.querySelectorAll('select[data-val]').forEach(el=>{if(el.value!==el.dataset.val)el.value=el.dataset.val;}));}
+  componentWillUnmount(){window.removeEventListener('resize',this._r);clearTimeout(this._t);}
+  componentDidUpdate(pp){this.syncSel();if(pp.theme!==this.props.theme&&this.state.themeOverride)this.setState({themeOverride:null});if(pp.lang!==this.props.lang&&this.state.langOverride)this.setState({langOverride:null});}
+  toast(msg){clearTimeout(this._t);this.setState({toast:msg});this._t=setTimeout(()=>this.setState({toast:null}),2800);}
+  go(page,extra){this.setState({page,debtId:null,modal:null,...(extra||{})});if(this.scrollRef.current)this.scrollRef.current.scrollTop=0;}
+  acc(id){return this.state.accounts.find(a=>a.id===id)}
+  toUzs(n,c){return c==='USD'?n*this.state.rate:n}
+  num(v){return parseInt(String(v).replace(/\D/g,''))||0}
+  fmtIn(v){const n=this.num(v);return n?sp(n):''}
+  openAdd(type){const acc=this.state.accounts.find(a=>a.cur==='UZS').id;this.setState({modal:'add',form:{type,amt:'',cur:'UZS',cat:type==='out'?'purchases':'sales',biz:'moda',acc,date:TODAY,note:'',att:false,dir:'recv',person:'',phone:'',due:'2026-12-23',emp:null,payKind:'salary'}});}
+  setF(p){this.setState(s=>({form:{...s.form,...p}}))}
+  saveAdd(){const f=this.state.form,amt=this.num(f.amt);if(!amt)return;const v=sp(amt)+' '+f.cur;
+    if(f.type==='debt'){const d={id:'d'+Date.now(),dir:f.dir,name:f.person||tt('newContact'),phone:f.phone||'—',type:f.dir==='recv'?'Client':'Supplier',amt,cur:f.cur,given:f.date,due:f.due,note:f.note,hist:[]};
+      this.setState(s=>({debts:[d,...s.debts],modal:null,debtTab:f.dir}));this.toast(fm('t_debtRec',{v}));return;}
+    const emp=f.type==='out'&&f.cat==='salaries'?EMP[f.biz].find(x=>x.id===f.emp):null;if(f.type==='out'&&f.cat==='salaries'&&!emp)return;
+    const t={id:'t'+Date.now(),type:f.type,date:f.date,emp:emp?emp.id:null,title:f.note||(emp?tt(f.payKind==='advance'?'advance':'salaryOne')+' — '+emp.name:catName(f.cat)+' — '+BIZ[f.biz].name),cat:f.cat,biz:f.biz,acc:f.acc,amt,cur:f.cur,att:f.att};
+    this.setState(s=>({txs:[t,...s.txs],modal:null,accounts:s.accounts.map(a=>a.id===f.acc?{...a,bal:a.bal+(f.type==='in'?amt:-amt)}:a)}));
+    this.toast(fm(f.type==='in'?'t_incSaved':'t_expSaved',{v,a:tx(this.acc(f.acc).name)}));}
+  openTransfer(ex){this.setState({modal:'transfer',tf:{from:ex?'bank':'cash1',to:ex?'visa':'bank',amt:'',rate:sp(this.state.rate)}});}
+  setT(p){this.setState(s=>({tf:{...s.tf,...p}}))}
+  tfCalc(){const t=this.state.tf,fa=this.acc(t.from),ta=this.acc(t.to),amt=this.num(t.amt),rate=this.num(t.rate)||this.state.rate;let recv=amt;
+    if(fa.cur!==ta.cur)recv=fa.cur==='UZS'?Math.round(amt/rate):amt*rate;return {fa,ta,amt,recv,rate,ex:fa.cur!==ta.cur,bad:t.from===t.to||amt>fa.bal};}
+  saveTransfer(){const c=this.tfCalc();if(!c.amt||c.bad)return;
+    this.setState(s=>({modal:null,accounts:s.accounts.map(a=>a.id===c.fa.id?{...a,bal:a.bal-c.amt}:a.id===c.ta.id?{...a,bal:a.bal+c.recv}:a),transfers:[{date:TODAY,from:c.fa.id,to:c.ta.id,amt:c.amt,cur:c.fa.cur,recv:c.recv,rcur:c.ta.cur},...s.transfers]}));
+    this.toast(c.ex?fm('t_exchanged',{a:sp(c.amt)+' '+c.fa.cur,b:sp(c.recv)+' '+c.ta.cur}):fm('t_transferred',{v:sp(c.amt)+' '+c.fa.cur,a:tx(c.ta.name)}));}
+  dv(d){const paid=d.hist.filter(h=>h.kind==='pay').reduce((a,h)=>a+h.amt,0),rem=Math.max(0,d.amt-paid),days=dd(TODAY,d.due);
+    const st=rem===0?'paid':days<0?'overdue':paid>0?'partial':'active';return {paid,rem,days,st};}
+  openPay(id){const d=this.state.debts.find(x=>x.id===id),v=this.dv(d);this.setState({modal:'pay',pay:{id,amt:sp(v.rem),acc:this.state.accounts.find(a=>a.cur===d.cur).id}});}
+  addHist(id,h,accDelta){this.setState(s=>({debts:s.debts.map(d=>d.id===id?{...d,hist:[...d.hist,h]}:d),accounts:accDelta?s.accounts.map(a=>a.id===accDelta.id?{...a,bal:a.bal+accDelta.v}:a):s.accounts}));}
+  savePay(){const p=this.state.pay,d=this.state.debts.find(x=>x.id===p.id),v=this.dv(d),amt=Math.min(this.num(p.amt),v.rem);if(!amt)return;
+    this.addHist(d.id,{kind:'pay',date:TODAY,amt,acc:p.acc},{id:p.acc,v:d.dir==='recv'?amt:-amt});this.setState({modal:null});
+    this.toast(fm('t_payRec',{v:sp(amt)+' '+d.cur})+(amt===v.rem?tt('t_settled'):''));}
+  markPaid(id){const d=this.state.debts.find(x=>x.id===id),v=this.dv(d);if(!v.rem)return;const acc=this.state.accounts.find(a=>a.cur===d.cur).id;
+    this.addHist(id,{kind:'pay',date:TODAY,amt:v.rem,acc,note:'Marked as paid'},{id:acc,v:d.dir==='recv'?v.rem:-v.rem});this.toast(fm('t_markedPaid',{n:d.name}));}
+  remind(id){const d=this.state.debts.find(x=>x.id===id);this.addHist(id,{kind:'remind',date:TODAY,phone:d.phone});this.toast(fm('t_reminder',{n:d.name,p:d.phone}));}
+  debtRow(d){const v=this.dv(d),pct=Math.round(v.paid/d.amt*100)+'%';
+    const ST={active:['var(--primary)','var(--primary-bg)'],partial:['var(--info)','var(--info-bg)'],paid:['var(--income)','var(--income-bg)'],overdue:['var(--expense)','var(--expense-bg)']}[v.st];
+    const dueNote=v.st==='paid'?tt('settled'):v.days<0?fm('daysOverdue',{n:-v.days}):v.days===0?tt('dueToday'):v.days===1?tt('dueTomorrow'):fm('dueIn',{n:v.days});
+    const dueColor=v.st==='paid'?'var(--income)':v.days<0?'var(--expense)':v.days<=7?'var(--amber)':'var(--muted)';
+    const amtStr=sp(d.amt)+NB+d.cur;
+    return {...v,name:d.name,phone:d.phone,type:tt('ty_'+d.type),initials:ini(d.name),pct,pctOf:fm('pctOf',{p:pct,a:amtStr}),amtStr,remStr:sp(v.rem)+NB+d.cur,paidStr:sp(v.paid)+NB+d.cur,
+      remColor:v.st==='overdue'?'var(--expense)':v.st==='paid'?'var(--muted)':'var(--ink)',bar:v.st==='paid'?'var(--income)':v.st==='overdue'?'var(--expense)':'var(--primary)',
+      stLabel:tt('st_'+v.st),stColor:ST[0],stBg:ST[1],dueStr:dLong(d.due),dueNote,dueColor,open:v.rem>0,actOp:v.rem>0?1:.35,actPe:v.rem>0?'auto':'none',
+      onOpen:()=>{this.setState({debtId:d.id});if(this.scrollRef.current)this.scrollRef.current.scrollTop=0;},
+      onPay:e=>{e&&e.stopPropagation();this.openPay(d.id)},onRemind:e=>{e&&e.stopPropagation();this.remind(d.id)},onPaid:e=>{e&&e.stopPropagation();this.markPaid(d.id)}};}
+  txView(t){const inc=t.type==='in',a=this.acc(t.acc),cn=catName(t.cat),an=a?tx(a.name):'';
+    return {...t,title:tx(t.title),catName:cn,catColor:hc(CH[t.cat]),bizName:BIZ[t.biz].name,accName:an,meta:cn+' · '+BIZ[t.biz].name+' · '+an,
+      amtStr:(inc?'+':'−')+sp(t.amt)+NB+t.cur,color:inc?'var(--income)':'var(--expense)',iconBg:inc?'var(--income-bg)':'var(--expense-bg)',icon:inc?'south_west':'north_east',dateStr:dShort(t.date),attOp:t.att?1:0};}
+
+  renderVals(){
+    const s=this.state,P=this.props,rate=s.rate;
+    LG=s.langOverride||P.lang||'ru';if(!MONS[LG])LG='ru';LI={en:0,ru:1,uz:2}[LG];
+    const t=Object.fromEntries(Object.keys(S).map(k=>[k,S[k][LI]]));
+    const langOpts=[['en','EN'],['ru','RU'],['uz','UZ']].map(([k,l])=>({label:l,onClick:()=>this.setState({langOverride:k}),...seg(LG===k)}));
+    const device=P.device??'auto',mobile=device==='mobile'||s.w<860,desktop=!mobile;
+    const theme=s.themeOverride||P.theme||'light',accent=P.accent||'emerald';
+    const cv=n=>s.cur==='USD'?n/rate:n;
+    const page=s.page;
+    const debtsCount=s.debts.filter(d=>this.dv(d).st==='overdue').length;
+    const nav=Object.keys(PAGES).map(k=>{const on=page===k;return {label:tt('n_'+k),icon:PAGES[k],go:()=>this.go(k),bg:on?'var(--side-active)':'transparent',fg:on?'#fff':'var(--side-ink)',fw:on?600:500,badge:k==='debts'&&debtsCount?String(debtsCount):''};});
+    const bizList=Object.keys(BIZ).map(k=>({name:BIZ[k].name,sub:tx(BIZ[k].sub),color:hc(BIZ[k].hue)}));
+    let pageTitle=page==='dash'?(mobile?tt('n_dash'):tt('greeting')):page==='accounts'?tt('accountsTitle'):tt('n_'+page);
+    const uzs=s.accounts.filter(a=>a.cur==='UZS').reduce((a,b)=>a+b.bal,0),usd=s.accounts.filter(a=>a.cur==='USD').reduce((a,b)=>a+b.bal,0);
+    const cashU=s.accounts.filter(a=>a.kind==='Cash'&&a.cur==='UZS').reduce((a,b)=>a+b.bal,0);
+    const total=uzs+usd*rate;
+    const cu={setUzs:()=>this.setState({cur:'UZS'}),setUsd:()=>this.setState({cur:'USD'}),uzsBg:s.cur==='UZS'?'rgba(255,255,255,.18)':'transparent',uzsFg:s.cur==='UZS'?'#fff':'rgba(255,255,255,.6)',usdBg:s.cur==='USD'?'rgba(255,255,255,.18)':'transparent',usdFg:s.cur==='USD'?'#fff':'rgba(255,255,255,.6)'};
+    const balParts=[{label:tt('cashU'),val:sp(cashU)},{label:tt('bankU'),val:sp(uzs-cashU)},{label:tt('heldUsd'),val:'$'+sp(usd)},{label:tt('rate'),val:sp(rate)+' UZS'}];
+    const incM=142380000,incP=128900000,outM=97640000,outP=101200000,net=incM-outM,netP=incP-outP;
+    const sumDir=dir=>{let tl=0,o=0,c=0;s.debts.filter(d=>d.dir===dir).forEach(d=>{const v=this.dv(d);if(v.rem>0){c++;tl+=this.toUzs(v.rem,d.cur);if(v.st==='overdue')o+=this.toUzs(v.rem,d.cur);}});return {t:tl,o,c};};
+    const R=sumDir('recv'),Pd=sumDir('pay');
+    const pctCh=(a,b)=>{const p=(a-b)/b*100;return (p>=0?'+':'−')+Math.abs(p).toFixed(1)+'%';};
+    const stats=[
+      {label:tt('incomeMonth'),icon:'south_west',color:'var(--income)',val:sp(cv(incM)),sub:pctCh(incM,incP),subColor:'var(--income)',subBg:'var(--income-bg)',sub2:tt('vsOctober'),onClick:()=>this.go('in')},
+      {label:tt('expMonth'),icon:'north_east',color:'var(--expense)',val:sp(cv(outM)),sub:pctCh(outM,outP),subColor:'var(--income)',subBg:'var(--income-bg)',sub2:tt('vsOctLower'),onClick:()=>this.go('out')},
+      {label:tt('owedToMe'),icon:'call_received',color:'var(--primary)',val:sp(cv(R.t)),sub:fm('overdueV',{v:sp(cv(R.o))}),subColor:'var(--expense)',subBg:'var(--expense-bg)',sub2:fm('debtors',{n:R.c}),onClick:()=>this.go('debts',{debtTab:'recv'})},
+      {label:tt('iOwe'),icon:'call_made',color:'var(--amber)',val:sp(cv(Pd.t)),sub:fm('overdueV',{v:sp(cv(Pd.o))}),subColor:'var(--expense)',subBg:'var(--expense-bg)',sub2:fm('creditors',{n:Pd.c}),onClick:()=>this.go('debts',{debtTab:'pay'})}];
+    const fl=FLOW.slice(-s.months),mx=Math.max(...fl.map(f=>Math.max(f[1],f[2]))),top=Math.ceil(mx/50)*50;
+    const flow=fl.map((f,i)=>{const now=i===fl.length-1,m=cap(MONS[LG][f[0]]);return {label:m,inH:(f[1]/top*100)+'%',outH:(f[2]/top*100)+'%',tip:fm('flowTip',{m,i:f[1],o:f[2]}),op:now?1:.78,lc:now?'var(--ink)':'var(--faint)',lw:now?700:500};});
+    const gridLines=[top,top*2/3,top/3,0].map(v=>({label:fm('gridM',{n:Math.round(v)})}));
+    const monthOpts=[6,12].map(m=>({label:fm('monthsN',{n:m}),onClick:()=>this.setState({months:m}),...seg(s.months===m)}));
+    const up=[];
+    s.recurring.forEach(r=>{const n=dd(TODAY,r.next);if(n>=0&&n<=6)up.push({date:r.next,title:tx(r.title),sub:fm('recurringBiz',{b:BIZ[r.biz].name}),amt:'−'+sp(r.amt)+NB+r.cur,color:'var(--expense)',n});});
+    s.debts.forEach(d=>{const v=this.dv(d);if(v.rem>0&&v.days>=0&&v.days<=6)up.push({date:d.due,title:d.name,sub:d.dir==='recv'?tt('owesYou'):tt('youOwe'),amt:(d.dir==='recv'?'+':'−')+sp(v.rem)+NB+d.cur,color:d.dir==='recv'?'var(--income)':'var(--expense)',n:v.days});});
+    up.sort((a,b)=>a.n-b.n);
+    const upcoming=up.map(u=>({...u,wd:WDS[LG][D(u.date).getDay()],day:D(u.date).getDate(),when:u.n===0?tt('today'):u.n===1?tt('tomorrow'):fm('inDays',{n:u.n}),whenColor:u.n<=2?'var(--amber)':'var(--muted)',whenBg:u.n<=2?'var(--amber-bg)':'var(--surface2)'}));
+    const sorted=[...s.txs].sort((a,b)=>b.date.localeCompare(a.date));
+    const recent=sorted.slice(0,6).map(x=>this.txView(x));
+    const maxBI=Math.max(...Object.values(BIZ_M).map(x=>x[0]));
+    const bizRows=Object.keys(BIZ).map(k=>({name:BIZ[k].name,color:hc(BIZ[k].hue),profit:sp(cv(BIZ_M[k][0]-BIZ_M[k][1])),inc:sp(cv(BIZ_M[k][0])),margin:Math.round((BIZ_M[k][0]-BIZ_M[k][1])/BIZ_M[k][0]*100)+'%',w:(BIZ_M[k][0]/maxBI*100)+'%'}));
+    let L=null;const isLedger=page==='in'||page==='out';
+    if(isLedger){const ty=page,f=s.fl[ty],setFl=p=>this.setState(st=>({fl:{...st.fl,[ty]:{...st.fl[ty],...p}}}));
+      const start={today:TODAY,'7d':'2026-11-17',month:'2026-11-01',all:'0000'}[f.range],q=f.q.trim().toLowerCase();
+      const rows=sorted.filter(x=>x.type===ty&&x.date>=start&&(f.cat==='all'||x.cat===f.cat)&&(f.biz==='all'||x.biz===f.biz)).map(x=>this.txView(x)).filter(x=>!q||(x.title+' '+x.meta).toLowerCase().includes(q));
+      const su=rows.filter(r=>r.cur==='UZS').reduce((a,r)=>a+r.amt,0),sd=rows.filter(r=>r.cur==='USD').reduce((a,r)=>a+r.amt,0);
+      const rl=tt('r_'+f.range),cnt=fm('entries',{n:rows.length});
+      L={rows,empty:rows.length===0,color:ty==='in'?'var(--income)':'var(--expense)',bg:ty==='in'?'var(--income-bg)':'var(--expense-bg)',
+        totalLabel:fm(ty==='in'?'totInc':'totExp',{r:rl}),totalStr:sp(su+sd*rate),totalSub:sd?fm('usdAt',{u:sp(su),d:sp(sd),r:sp(rate)}):cnt,
+        count:cnt,addLabel:ty==='in'?tt('addIncome'):tt('addExpense'),onAdd:()=>this.openAdd(ty),
+        q:f.q,onQ:e=>setFl({q:e.target.value}),range:f.range,onRange:e=>setFl({range:e.target.value}),cat:f.cat,onCat:e=>setFl({cat:e.target.value}),biz:f.biz,onBiz:e=>setFl({biz:e.target.value}),
+        catOpts:[{v:'all',l:tt('allCats')},...CATS[ty].map(v=>({v,l:catName(v)}))]};}
+    const bizOpts=[{v:'all',l:tt('allBiz')},...Object.keys(BIZ).map(k=>({v:k,l:BIZ[k].name}))];
+    const outTot=Object.values(OUT_M).reduce((a,b)=>a+b,0);let acc0=0;const stops=[];
+    const catBreak=Object.entries(OUT_M).map(([k,v])=>{const p=v/outTot*100,c=hc(CH[k]);stops.push(c+' '+acc0+'% '+(acc0+p)+'%');acc0+=p;return {name:catName(k),color:c,amt:sp(v),pct:Math.round(p)+'%'};});
+    const donutBg='conic-gradient('+stops.join(',')+')';
+    const recurring=s.recurring.map(r=>{const n=dd(TODAY,r.next),title=tx(r.title);return {title,sub:fm('monthly',{b:BIZ[r.biz].name}),next:n===0?tt('nx_today'):n===1?tt('nx_tomorrow'):n<=7?fm('nx_in',{n}):dShort(r.next),nextColor:n<=7?'var(--amber)':'var(--muted)',amt:sp(r.amt)+NB+r.cur,trackBg:r.remind?'var(--primary)':'var(--line)',knob:r.remind?'19px':'3px',
+      onToggle:()=>{this.setState(st=>({recurring:st.recurring.map(x=>x.id===r.id?{...x,remind:!x.remind}:x)}));this.toast(fm(r.remind?'remOff':'remOn',{t:title}));}};});
+    const q=s.debtQ.trim().toLowerCase(),ORD={overdue:0,partial:1,active:1,paid:2};
+    const debtRows=s.debts.filter(d=>d.dir===s.debtTab).map(d=>this.debtRow(d)).filter(d=>(s.debtStatus==='all'||d.st===s.debtStatus)&&(!q||d.name.toLowerCase().includes(q))).sort((a,b)=>(ORD[a.st]-ORD[b.st])||a.days-b.days);
+    const debtTabs=[['recv','owedToMe','call_received','var(--primary)',R],['pay','iOwe','call_made','var(--amber)',Pd]].map(([k,l,ic,c,X])=>({label:tt(l),icon:ic,color:c,total:sp(X.t),overdue:X.o?fm('uzsOverdue',{v:sp(X.o)}):tt('nothingOverdue'),count:fm('openN',{n:X.c}),bd:s.debtTab===k?'2px solid var(--primary)':'1px solid var(--line)',onClick:()=>this.setState({debtTab:k})}));
+    const statusChips=['all','overdue','partial','active','paid'].map(k=>({label:tt('st_'+k),onClick:()=>this.setState({debtStatus:k}),...seg(s.debtStatus===k)}));
+    let det=null,detHist=[];
+    if(s.debtId){const d=s.debts.find(x=>x.id===s.debtId),v=this.debtRow(d);
+      det={...v,dirLabel:d.dir==='recv'?tt('owesYou'):tt('youOwe'),given:dLong(d.given),due:dLong(d.due),note:d.note?tx(d.note):'—',backLabel:d.dir==='recv'?tt('owedToMe'):tt('iOwe'),onPay:()=>this.openPay(d.id),onRemind:()=>this.remind(d.id),onPaid:()=>this.markPaid(d.id)};
+      const ev=d.hist.map(x=>x.kind==='remind'?{d:x.date,o:2,title:tt('reminderSent'),sub:fm('smsTo',{p:x.phone||d.phone}),amt:'',dot:'var(--amber)',amtColor:'var(--ink)'}:{d:x.date,o:1,title:d.dir==='recv'?tt('payReceived'):tt('payMade'),sub:tx((this.acc(x.acc)||{}).name||'')+(x.note?' · '+tx(x.note):''),amt:'+'+sp(x.amt)+NB+d.cur,dot:'var(--income)',amtColor:'var(--income)'});
+      ev.push({d:d.given,o:0,title:d.dir==='recv'?tt('moneyLent'):tt('moneyBorrowed'),sub:d.note?tx(d.note):'',amt:sp(d.amt)+NB+d.cur,dot:'var(--primary)',amtColor:'var(--ink)'});
+      if(v.st==='overdue')ev.push({d:d.due,o:3,title:tt('becameOverdue'),sub:tt('duePassed'),amt:'',dot:'var(--expense)',amtColor:'var(--ink)'});
+      ev.sort((a,b)=>b.d.localeCompare(a.d)||b.o-a.o);detHist=ev.map((e,i)=>({...e,date:dLong(e.d),line:i===ev.length-1?'none':'block'}));}
+    const accCards=s.accounts.map(a=>({name:tx(a.name),icon:KIND_ICON[a.kind],kind:tt('k_'+a.kind)+(a.num?' '+a.num:''),biz:tx(a.biz),cur:a.cur,balStr:(a.cur==='USD'?'$':'')+sp(a.bal)+(a.cur==='UZS'?NB+'UZS':''),sub:a.cur==='USD'?'≈ '+sp(a.bal*rate)+' UZS':fm('ofTotal',{p:(a.bal/total*100).toFixed(1)})}));
+    const transfers=s.transfers.map(x=>{const ex=x.cur!==x.rcur;return {icon:ex?'currency_exchange':'swap_horiz',route:tx(this.acc(x.from).name)+' → '+tx(this.acc(x.to).name),kind:ex?fm('exchangeAt',{r:sp(x.cur==='USD'?x.recv/x.amt:x.amt/x.recv)}):tt('transfer'),date:dLong(x.date),amt:'−'+sp(x.amt)+NB+x.cur,recv:'+'+sp(x.recv)+NB+x.rcur};});
+    const pr=PER[s.period],r10=n=>Math.round(n/10000)*10000,pfull=tt('pf_'+s.period);
+    const incLines=Object.entries(INC_M).map(([k,v])=>({name:catName(k),n:r10(v*pr.fi)})),outLines=Object.entries(OUT_M).map(([k,v])=>({name:catName(k),n:r10(v*pr.fo)}));
+    const iT=incLines.reduce((a,b)=>a+b.n,0),oT=outLines.reduce((a,b)=>a+b.n,0);
+    const rb=Object.keys(BIZ).map(k=>({k,i:r10(BIZ_M[k][0]*pr.fi),o:r10(BIZ_M[k][1]*pr.fo)})),rmx=Math.max(...rb.map(x=>x.i));
+    const repBiz=rb.map(x=>({name:BIZ[x.k].name,color:hc(BIZ[x.k].hue),inc:sp(x.i),out:sp(x.o),profit:'+'+sp(x.i-x.o),margin:Math.round((x.i-x.o)/x.i*100)+'%',inW:(x.i/rmx*100)+'%',outW:(x.o/rmx*100)+'%'}));
+    const kpis=[{label:tt('revenue'),val:sp(iT),color:'var(--ink)',sub:'UZS · '+pfull},{label:tt('n_out'),val:sp(oT),color:'var(--ink)',sub:'UZS'},{label:tt('netProfit'),val:sp(iT-oT),color:'var(--income)',sub:'UZS'},{label:tt('profitMargin'),val:((iT-oT)/iT*100).toFixed(1)+'%',color:'var(--ink)',sub:tt('allBiz')}];
+    const perChips=Object.keys(PER).map(k=>({label:tt('p_'+k),onClick:()=>this.setState({period:k}),...seg(s.period===k)}));
+    const ctChips=['all','Client','Supplier','Partner'].map(k=>({label:tt('ct_'+k),onClick:()=>this.setState({ctType:k}),...seg(s.ctType===k)}));
+    const contacts=CONTACTS.filter(c=>s.ctType==='all'||c.type===s.ctType).map(c=>{const ds=s.debts.filter(d=>d.name===c.name);let b=0;ds.forEach(d=>{const v=this.dv(d);b+=(d.dir==='recv'?1:-1)*this.toUzs(v.rem,d.cur);});
+      return {...c,type:tt('ty_'+c.type),initials:ini(c.name),txn:fm('txns',{n:c.txn,d:dShort(c.last)}),bal:b===0?'0 UZS':(b>0?'+':'−')+sp(b)+NB+'UZS',balColor:b>0?'var(--income)':b<0?'var(--expense)':'var(--muted)',balNote:b>0?tt('owesYou'):b<0?tt('youOwe'):tt('settled'),onClick:()=>{if(ds[0])this.go('debts',{debtTab:ds[0].dir,debtId:ds[0].id});}};});
+    const users=USERS.map(u=>({name:u.name,access:tx(u.access),role:tt('role_'+u.role),initials:ini(u.name),bg:u.role==='Owner'?'var(--primary-bg)':u.role==='Accountant'?'var(--info-bg)':'var(--amber-bg)',fg:u.role==='Owner'?'var(--primary)':u.role==='Accountant'?'var(--info)':'var(--amber)'}));
+    let F={},Tm={},Pm={};
+    if(s.modal==='add'&&s.form){const f=s.form,ty=f.type;const col=ty==='in'?'var(--income)':ty==='out'?'var(--expense)':'var(--primary)';
+      F={color:col,amt:f.amt,onAmt:e=>this.setF({amt:this.fmtIn(e.target.value)}),isDebt:ty==='debt',isTx:ty!=='debt',
+        typeOpts:[['in','incomeOne','var(--income)'],['out','expenseOne','var(--expense)'],['debt','debtOne','var(--primary)']].map(([k,l,c])=>({label:tt(l),bg:ty===k?c:'transparent',fg:ty===k?'#fff':'var(--muted)',sh:'none',onClick:()=>this.setF({type:k,cat:k==='out'?'purchases':'sales'})})),
+        curOpts:['UZS','USD'].map(c=>({label:c,...seg(f.cur===c),onClick:()=>this.setF({cur:c,acc:s.accounts.find(a=>a.cur===c).id})})),
+        catChips:CATS[ty==='out'?'out':'in'].map(k=>({label:catName(k),...chip(f.cat===k,col),onClick:()=>this.setF({cat:k})})),
+        bizChips:Object.keys(BIZ).map(k=>({label:BIZ[k].name,...chip(f.biz===k,col),onClick:()=>this.setF({biz:k,emp:null})})),
+        isSal:ty==='out'&&f.cat==='salaries',bizName:BIZ[f.biz].name,
+        kindOpts:[['salary','salaryOne'],['advance','advance']].map(([k,l])=>({label:tt(l),bg:f.payKind===k?col:'transparent',fg:f.payKind===k?'#fff':'var(--muted)',onClick:()=>{const e=EMP[f.biz].find(x=>x.id===f.emp);this.setF({payKind:k,...(e?{amt:sp(payAmt(e,k))}:{})});}})),
+        empChips:EMP[f.biz].map(e=>({name:e.name,role:tt('er_'+e.role),sal:fm('perMonth',{v:sp(e.sal)}),initials:ini(e.name),...chip(f.emp===e.id,col),onClick:()=>this.setF({emp:e.id,amt:sp(payAmt(e,f.payKind)),cur:'UZS',acc:f.cur==='UZS'?f.acc:s.accounts.find(a=>a.cur==='UZS').id})})),
+        empHint:(()=>{const e=EMP[f.biz].find(x=>x.id===f.emp);return e?fm('empPicked',{k:tt(f.payKind==='advance'?'advance':'salaryOne').toLowerCase(),n:e.name}):tt('pickEmp');})(),empHintColor:f.emp?'var(--muted)':'var(--expense)',
+        accChips:s.accounts.filter(a=>a.cur===f.cur).map(a=>({label:tx(a.name),icon:KIND_ICON[a.kind],...chip(f.acc===a.id,col),onClick:()=>this.setF({acc:a.id})})),
+        dirOpts:[['recv','owedToMeS'],['pay','iOweS']].map(([k,l])=>({label:tt(l),...chip(f.dir===k),onClick:()=>this.setF({dir:k})})),
+        person:f.person,onPerson:e=>this.setF({person:e.target.value}),phone:f.phone,onPhone:e=>this.setF({phone:e.target.value}),due:f.due,onDue:e=>this.setF({due:e.target.value}),
+        date:f.date,onDate:e=>this.setF({date:e.target.value}),note:f.note,onNote:e=>this.setF({note:e.target.value}),notePh:tt('ph_'+ty),
+        attLabel:f.att?tt('attached'):tt('attach'),attIcon:f.att?'check_circle':'add_a_photo',attColor:f.att?'var(--income)':'var(--muted)',attBd:f.att?'var(--income)':'var(--line)',onAtt:()=>this.setF({att:!f.att}),
+        saveLabel:ty==='debt'?tt('saveDebt'):(ty==='in'?tt('saveIncome'):tt('saveExpense'))+(f.amt?' · '+f.amt+' '+f.cur:''),saveOp:this.num(f.amt)&&!(ty==='out'&&f.cat==='salaries'&&!f.emp)?1:.45,onSave:()=>this.saveAdd()};}
+    if(s.modal==='transfer'&&s.tf){const c=this.tfCalc(),x=s.tf;
+      Tm={title:c.ex?tt('exchangeTitle'):tt('transferTitle'),from:x.from,to:x.to,onFrom:e=>this.setT({from:e.target.value}),onTo:e=>this.setT({to:e.target.value}),swap:()=>this.setT({from:x.to,to:x.from}),
+        opts:s.accounts.map(a=>({v:a.id,l:tx(a.name)+' · '+sp(a.bal)+' '+a.cur})),amt:x.amt,onAmt:e=>this.setT({amt:this.fmtIn(e.target.value)}),curFrom:c.fa.cur,isEx:c.ex,rate:x.rate,onRate:e=>this.setT({rate:this.fmtIn(e.target.value)}),
+        recvStr:sp(c.recv)+NB+c.ta.cur,hint:x.from===x.to?tt('chooseTwo'):c.amt>c.fa.bal?fm('notEnough',{a:tx(c.fa.name)}):fm('available',{v:sp(c.fa.bal)+' '+c.fa.cur}),warnColor:(x.from===x.to||c.amt>c.fa.bal)?'var(--expense)':'var(--muted)',
+        saveOp:c.amt&&!c.bad?1:.45,saveLabel:c.ex?tt('exchange'):tt('transfer'),onSave:()=>this.saveTransfer()};}
+    if(s.modal==='pay'&&s.pay){const p=s.pay,d=s.debts.find(x=>x.id===p.id),v=this.dv(d);
+      Pm={title:d.dir==='recv'?tt('payRecvTitle'):tt('payMadeTitle'),name:d.name,remStr:sp(v.rem)+NB+d.cur,amt:p.amt,cur:d.cur,onAmt:e=>this.setState(st=>({pay:{...st.pay,amt:this.fmtIn(e.target.value)}})),
+        quick:[[tt('fullAmt'),v.rem],[tt('half'),Math.round(v.rem/2)],['25%',Math.round(v.rem/4)]].map(([l,n])=>({label:l,onClick:()=>this.setState(st=>({pay:{...st.pay,amt:sp(n)}}))})),
+        accLabel:d.dir==='recv'?tt('receivedInto'):tt('paidFrom'),accChips:s.accounts.filter(a=>a.cur===d.cur).map(a=>({label:tx(a.name),...chip(p.acc===a.id),onClick:()=>this.setState(st=>({pay:{...st.pay,acc:a.id}}))})),onSave:()=>this.savePay()};}
+    const fabOpts=[{label:tt('incomeOne'),sub:tt('fab_in'),icon:'south_west',color:'var(--income)',bg:'var(--income-bg)',onClick:()=>this.openAdd('in')},{label:tt('expenseOne'),sub:tt('fab_out'),icon:'north_east',color:'var(--expense)',bg:'var(--expense-bg)',onClick:()=>this.openAdd('out')},{label:tt('debtOne'),sub:tt('fab_debt'),icon:'handshake',color:'var(--primary)',bg:'var(--primary-bg)',onClick:()=>this.openAdd('debt')}];
+    const moreOpts=['in','out','accounts','reports','contacts','settings'].map(k=>({label:tt('n_'+k),icon:PAGES[k],go:()=>this.go(k)}));
+    const bnav=[['dash','home','space_dashboard'],['debts','n_debts','handshake'],[null,'',''],['accounts','wallets','account_balance_wallet'],['more','more','menu']];
+    const inMore=['in','out','reports','contacts','settings'].includes(page);
+    const bottomNav=bnav.map(([k,l,ic])=>{const on=k==='more'?inMore:page===k;return {label:l?tt(l):'',icon:ic,fg:on?'var(--primary)':'var(--muted)',op:k?1:0,go:k==='more'?()=>this.setState({modal:'more'}):k?()=>this.go(k):()=>{}};});
+    const sheet=mobile;
+    return {
+      t,langOpts,lang:LG,
+      mobile,desktop,theme,accent,device:device==='mobile'?'mobile':'auto',nav,bizList,pageTitle,pageSub:page==='dash'?tt('todayLong'):page==='debts'?tt('debtsSub'):page==='reports'?pfull:tt('allBiz'),
+      headPad:mobile?'12px 16px':'16px 32px',titleSize:mobile?'17px':'21px',padPage:mobile?'16px 14px 28px':'28px 32px 48px',cardPad:mobile?'16px':'20px',cardPadL:mobile?'18px':'24px',heroSize:mobile?'34px':'46px',statSize:mobile?'19px':'25px',statMin:mobile?'150px':'220px',
+      themeIcon:theme==='dark'?'light_mode':'dark_mode',toggleTheme:()=>this.setState({themeOverride:theme==='dark'?'light':'dark'}),
+      scrollRef:this.scrollRef,goIn:()=>this.go('in'),goReports:()=>this.go('reports'),openFab:()=>this.setState({modal:'fab'}),openAddDebt:()=>this.openAdd('debt'),
+      isDash:page==='dash',isLedger,isOut:page==='out',isDebtList:page==='debts'&&!s.debtId,isDebtDetail:page==='debts'&&!!s.debtId,isAccounts:page==='accounts',isReports:page==='reports',isContacts:page==='contacts',isSettings:page==='settings',
+      cu,cur:s.cur,totalBalLbl:fm('totalBalance',{n:s.accounts.length}),totalStr:sp(cv(total)),balParts,netStr:sp(cv(net)),netPrevStr:sp(cv(netP)),netChange:pctCh(net,netP)+' '+tt('vsOct'),netMargin:(net/incM*100).toFixed(1)+'%',
+      stats,flow,gridLines,monthOpts,upcoming,recent,bizRows,
+      L:L||{},bizOpts,donutBg,donutTotal:sp(outTot),catBreak,recurring,
+      debtTabs,statusChips,debtQ:s.debtQ,onDebtQ:e=>this.setState({debtQ:e.target.value}),debtRows,noDebts:debtRows.length===0,det:det||{},detHist,backDebts:()=>this.setState({debtId:null}),
+      rateStr:sp(rate),accTotalStr:sp(total),accSplit:sp(uzs)+' UZS + $'+sp(usd),accCards,transfers,openTransfer:()=>this.openTransfer(false),openExchange:()=>this.openTransfer(true),
+      perChips,perLabel:pfull,kpis,incLines:incLines.map(l=>({name:l.name,v:sp(l.n)})),outLines:outLines.map(l=>({name:l.name,v:sp(l.n)})),incTotal:sp(iT),outTotal:sp(oT),pnlNet:sp(iT-oT),repBiz,
+      exportPdf:()=>this.toast(fm('exporting',{p:pfull+'.pdf'})),exportXls:()=>this.toast(fm('exporting',{p:pfull+'.xlsx'})),
+      ctChips,contacts,users,inCatList:CATS.in.map(k=>({name:catName(k)})),outCatList:CATS.out.map(k=>({name:catName(k)})),
+      rateInput:s.rateInput,onRate:e=>{const v=this.fmtIn(e.target.value);this.setState({rateInput:v,rate:this.num(v)||s.rate});},
+      modalOpen:!!s.modal,isFab:s.modal==='fab',isMore:s.modal==='more',isAdd:s.modal==='add',isTransfer:s.modal==='transfer',isPay:s.modal==='pay',
+      closeModal:()=>this.setState({modal:null}),stop:e=>e.stopPropagation(),overlayAlign:sheet?'flex-end':'center',overlayPad:sheet?'0':'24px',modalRadius:sheet?'22px 22px 0 0':'18px',modalW:s.modal==='fab'||s.modal==='more'?'440px':'560px',
+      F,T:Tm,P:Pm,fabOpts,moreOpts,bottomNav,toast:s.toast,toastBottom:mobile?'96px':'28px'
+    };
+  }
+}
+</script>
+</body>
+</html>
