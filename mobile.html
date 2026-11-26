@@ -55,8 +55,8 @@ input::placeholder{color:var(--faint)}
     </sc-for>
   </div>
   <div style="display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line)">
-    <div style="width:34px;height:34px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink)">ZR</div>
-    <div style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:var(--ink)">Zokir Rahimov</span><span style="font-size:12px;color:var(--side-muted)">{{ t.roleOwner }}</span></div>
+    <div style="width:34px;height:34px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink)">{{ me.initials }}</div>
+    <div style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:600;color:var(--ink)">{{ me.name }}</span><span style="font-size:12px;color:var(--side-muted)">{{ me.role }}</span></div>
   </div>
 </aside>
 </sc-if>
@@ -322,7 +322,7 @@ input::placeholder{color:var(--faint)}
         <sc-for list="{{ L.rows }}" as="t" hint-placeholder-count="8">
           <div style="display:grid;grid-template-columns:80px minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.3fr) 150px 28px;gap:14px;padding:13px 20px;border-top:1px solid var(--line);align-items:center;font-size:14px" style-hover="background:var(--surface2)">
             <span style="color:var(--muted);font-size:13px">{{ t.dateStr }}</span>
-            <span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span>
+            <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.title }}</span><span style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap"><span style="font-family:'Material Symbols Rounded';font-size:14px;line-height:1">person</span>{{ t.byLine }}</span></span>
             <span><span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--ink);display:inline-flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:2px;background:{{ t.catColor }}"></span>{{ t.catName }}</span></span>
             <span style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.bizName }}</span>
             <span style="color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.accName }}</span>
@@ -632,6 +632,35 @@ input::placeholder{color:var(--faint)}
     </div>
   </sc-if>
 
+  <!-- LOG -->
+  <sc-if value="{{ isLog }}" hint-placeholder-val="{{ false }}">
+    <span style="font-size:13px;color:var(--muted);line-height:1.45">{{ t.logHint }}</span>
+    <div style="display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;align-self:flex-start;flex-wrap:wrap">
+      <sc-for list="{{ logChips }}" as="c" hint-placeholder-count="5">
+        <button onClick="{{ c.onClick }}" style="height:32px;padding:0 12px;border:0;border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.sh }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="background:var(--surface);border:0;border-radius:20px;box-shadow:var(--shadow);overflow:hidden">
+      <sc-for list="{{ logItems }}" as="g" hint-placeholder-count="8">
+        <div style="display:flex;align-items:flex-start;gap:12px;padding:14px 20px;border-top:1px solid var(--line)">
+          <div style="width:38px;height:38px;flex:none;border-radius:50%;background:{{ g.avBg }};color:{{ g.avFg }};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:650">{{ g.initials }}</div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:14px;line-height:1.35"><span style="font-weight:650">{{ g.name }}</span> <span style="color:var(--muted)">{{ g.action }}</span></span>
+            <sc-if value="{{ g.target }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ g.target }}</span></sc-if>
+            <sc-if value="{{ g.amt }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;font-weight:650;color:{{ g.amtColor }};text-decoration:{{ g.amtDeco }}">{{ g.amt }}</span></sc-if>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;color:var(--muted)">
+              <sc-if value="{{ g.biz }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)"><span style="width:8px;height:8px;border-radius:3px;background:{{ g.bizColor }}"></span>{{ g.biz }}</span></sc-if>
+              <span style="display:inline-flex;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:14px;line-height:1">schedule</span>{{ g.when }}</span>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ logEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:40px 20px;text-align:center;color:var(--muted);font-size:14px">{{ t.logEmpty }}</div>
+      </sc-if>
+    </div>
+  </sc-if>
+
   <!-- SETTINGS -->
   <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start">
@@ -660,15 +689,47 @@ input::placeholder{color:var(--faint)}
         <span style="font-size:12px;font-weight:600;color:var(--muted)">{{ t.expenses }}</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ outCatList }}" as="c" hint-placeholder-count="8"><span style="font-size:13px;padding:5px 10px;border-radius:8px;border:0;background:var(--fill)">{{ c.name }}</span></sc-for></div>
       </div>
-      <div style="background:var(--surface);border:0;border-radius:20px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px">
-        <span style="font-size:16px;font-weight:650;margin-bottom:8px">{{ t.team }}</span>
-        <sc-for list="{{ users }}" as="u" hint-placeholder-count="3">
-          <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)">
-            <div style="width:36px;height:36px;flex:none;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:650;color:var(--muted)">{{ u.initials }}</div>
-            <div style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:600">{{ u.name }}</span><span style="font-size:12px;color:var(--muted)">{{ u.access }}</span></div>
-            <span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:{{ u.bg }};color:{{ u.fg }}">{{ u.role }}</span>
-          </div>
-        </sc-for>
+      <div style="background:var(--surface);border:0;border-radius:20px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;grid-column:1/-1;gap:10px">
+        <span style="font-size:16px;font-weight:650">{{ t.demoAs }}</span>
+        <div style="display:flex;background:var(--surface2);border-radius:10px;padding:3px;gap:2px;align-self:flex-start;flex-wrap:wrap">
+          <sc-for list="{{ meChips }}" as="c" hint-placeholder-count="4">
+            <button onClick="{{ c.onClick }}" style="height:32px;padding:0 12px;border:0;border-radius:8px;background:{{ c.bg }};color:{{ c.fg }};box-shadow:{{ c.sh }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button>
+          </sc-for>
+        </div>
+        <span style="font-size:12px;color:var(--muted)">{{ t.demoHint }}</span>
+      </div>
+      <div style="background:var(--surface);border:0;border-radius:20px;padding:{{ cardPadL }};box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;grid-column:1/-1">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+          <span style="font-size:16px;font-weight:650">{{ t.usersTitle }}</span>
+          <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ openUser }}" style="height:36px;padding:0 14px;border:0;border-radius:10px;background:var(--primary);color:var(--on-primary);font-size:13px;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">person_add</span>{{ t.newUser }}</button>
+          </sc-if>
+        </div>
+        <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ users }}" as="u" hint-placeholder-count="4">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0;border-top:1px solid var(--line)">
+              <div style="flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:12px">
+                <div style="width:38px;height:38px;flex:none;border-radius:50%;background:{{ u.avBg }};color:{{ u.avFg }};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:650">{{ u.initials }}</div>
+                <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                  <span style="font-size:14px;font-weight:650">{{ u.name }} <span style="font-size:11px;font-weight:650;padding:2px 7px;border-radius:6px;margin-left:4px;background:{{ u.roleBg }};color:{{ u.roleFg }}">{{ u.role }}</span></span>
+                  <span style="font-size:12px;color:var(--muted)"><span>{{ t.loginLbl }}:</span> <span style="font-family:ui-monospace,Menlo,monospace;color:var(--ink)">{{ u.login }}</span> · <span style="display:inline-flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:2px;background:{{ u.bizColor }}"></span>{{ u.bizName }}</span></span>
+                </div>
+              </div>
+              <sc-if value="{{ u.full }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:var(--muted);flex:1 1 220px">{{ u.fullText }}</span></sc-if>
+              <sc-if value="{{ u.hasPerms }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <sc-for list="{{ u.perms }}" as="p" hint-placeholder-count="4">
+                    <button onClick="{{ p.onClick }}" style="height:30px;padding:0 10px;border:1px solid {{ p.bd }};border-radius:8px;background:{{ p.bg }};color:{{ p.fg }};font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1">{{ p.icon }}</span>{{ p.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <button onClick="{{ u.onReset }}" style="height:30px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:15px;line-height:1">key</span>{{ t.resetPw }}</button>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ notAdmin }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px;padding:14px;border-radius:12px;background:var(--surface2);font-size:13px;color:var(--muted)"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">lock</span>{{ t.adminOnly }}</div>
+        </sc-if>
       </div>
     </div>
   </sc-if>
@@ -849,6 +910,33 @@ input::placeholder{color:var(--faint)}
       </div>
     </sc-if>
 
+    <sc-if value="{{ isUser }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:20px 22px 0;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:17px;font-weight:650">{{ t.newUser }}</span>
+        <button onClick="{{ closeModal }}" style="width:36px;height:36px;border:0;border-radius:10px;background:var(--surface2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">close</span></button>
+      </div>
+      <div style="padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)">{{ t.fullName }}<input value="{{ U.name }}" onChange="{{ U.onName }}" placeholder="{{ t.namePh }}" style="height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--ink);font-size:15px;outline:0"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)">{{ t.loginLbl }}<input value="{{ U.login }}" onChange="{{ U.onLogin }}" placeholder="aziz.karimov" style="height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--ink);font-size:15px;outline:0;font-family:ui-monospace,Menlo,monospace"></label>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)">{{ t.password }}
+          <div style="display:flex;gap:8px"><input value="{{ U.pw }}" readOnly="{{ true }}" style="height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--ink);font-size:15px;outline:0;flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;background:var(--surface2)"><button onClick="{{ U.regen }}" style="width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">refresh</span></button></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:13px;color:var(--muted)">{{ t.colBiz }} · {{ t.role_Director }}</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{ U.bizChips }}" as="o" hint-placeholder-count="3">
+              <button onClick="{{ o.onClick }}" style="height:34px;padding:0 12px;border:1px solid {{ o.bd }};border-radius:9px;background:{{ o.bg }};color:{{ o.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <span style="font-size:12px;color:var(--muted)">{{ t.newUserHint }}</span>
+      </div>
+      <div style="display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--line)">
+        <button onClick="{{ closeModal }}" style="height:46px;padding:0 18px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer">{{ t.cancel }}</button>
+        <button onClick="{{ U.onSave }}" style="flex:1;height:46px;border-radius:11px;border:0;background:var(--primary);color:var(--on-primary);font-size:15px;font-weight:650;cursor:pointer;opacity:{{ U.saveOp }}">{{ t.createUser }}</button>
+      </div>
+    </sc-if>
+
     <sc-if value="{{ isPay }}" hint-placeholder-val="{{ false }}">
       <div style="padding:20px 22px 0;display:flex;justify-content:space-between;align-items:center">
         <span style="font-size:17px;font-weight:650">{{ P.title }}</span>
@@ -900,8 +988,36 @@ const hc=h=>'oklch(0.62 0.12 '+h+')';
 const ini=n=>n.replace(/LLC|Supplies/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const S={
+n_log:['Change history','История изменений','O‘zgarishlar tarixi'],
+logSub:['All changes by all directors','Все изменения всех директоров','Barcha direktorlarning o‘zgarishlari'],
+logHint:['Every director sees every change in all three businesses. Each entry shows who made it.','Каждый директор видит все изменения во всех трёх бизнесах. У каждой записи указано, кто её сделал.','Har bir direktor uchala biznesdagi barcha o‘zgarishlarni ko‘radi. Har bir yozuvda kim qilgani ko‘rsatilgan.'],
+logEmpty:['No changes yet','Изменений пока нет','Hozircha o‘zgarishlar yo‘q'],
+lg_today:['Today','Сегодня','Bugun'],lg_yest:['Yesterday','Вчера','Kecha'],
+la_add_in:['added income','добавил(а) доход','daromad qo‘shdi'],la_add_out:['added an expense','добавил(а) расход','xarajat qo‘shdi'],
+la_edit:['changed the amount','изменил(а) сумму','summani o‘zgartirdi'],la_del:['deleted an entry','удалил(а) запись','yozuvni o‘chirdi'],
+la_debt:['recorded a debt payment','внёс(ла) платёж по долгу','qarz to‘lovini kiritdi'],la_debtnew:['recorded a new debt','записал(а) новый долг','yangi qarz yozdi'],
+la_salary:['paid a salary','выплатил(а) зарплату','maosh to‘ladi'],
+la_pw:['reset the password for {n}','сбросил(а) пароль: {n}','{n} uchun parolni tikladi'],
+la_perm:['changed permissions for {n}','изменил(а) права: {n}','{n} ruxsatlarini o‘zgartirdi'],
+la_user:['created user {n}','создал(а) пользователя {n}','{n} foydalanuvchisini yaratdi'],
+role_Admin:['Super admin','Супер-админ','Super-admin'],role_Director:['Director','Директор','Direktor'],
+usersTitle:['Users and permissions','Пользователи и права','Foydalanuvchilar va ruxsatlar'],
+newUser:['New user','Новый пользователь','Yangi foydalanuvchi'],resetPw:['Reset password','Сбросить пароль','Parolni tiklash'],
+pm_view:['View','Просмотр','Ko‘rish'],pm_add:['Add','Добавление','Qo‘shish'],pm_edit:['Edit','Изменение','O‘zgartirish'],pm_del:['Delete','Удаление','O‘chirish'],
+fullAccess:['Full access · hands out logins, passwords and permissions','Полный доступ · выдаёт логины, пароли и права','To‘liq kirish · login, parol va ruxsatlarni beradi'],
+adminOnly:['Only the super admin can manage users, passwords and permissions.','Пользователями, паролями и правами управляет только супер-админ.','Foydalanuvchilar, parollar va ruxsatlarni faqat super-admin boshqaradi.'],
+loginLbl:['Login','Логин','Login'],
+demoAs:['Signed in as (demo)','Вход как (демо)','Kim sifatida kirish (demo)'],
+demoHint:['Switch the user, add an entry and see who signs it in the history.','Переключите пользователя, добавьте запись и посмотрите подпись в истории.','Foydalanuvchini almashtiring, yozuv qo‘shing va tarixda kim imzolaganini ko‘ring.'],
+fullName:['Full name','Имя и фамилия','Ism va familiya'],password:['Password','Пароль','Parol'],
+namePh:['e.g. Aziz Karimov','напр. Азиз Каримов','masalan, Aziz Karimov'],
+newUserHint:['A new director gets View and Add. Set the rest in the list after saving.','Новый директор получает Просмотр и Добавление. Остальные права настройте в списке.','Yangi direktorga Ko‘rish va Qo‘shish beriladi. Qolgan ruxsatlarni ro‘yxatda sozlang.'],
+createUser:['Create user','Создать пользователя','Foydalanuvchi yaratish'],
+t_userMade:['{n} created · login {l} · password {p}','{n} создан · логин {l} · пароль {p}','{n} yaratildi · login {l} · parol {p}'],
+t_pwReset:['New password for {n}: {p}','Новый пароль для {n}: {p}','{n} uchun yangi parol: {p}'],
+t_permSaved:['Permissions updated · {n}','Права обновлены · {n}','Ruxsatlar yangilandi · {n}'],
 n_dash:['Dashboard','Главная','Bosh sahifa'],n_in:['Income','Доходы','Daromadlar'],n_out:['Expenses','Расходы','Xarajatlar'],n_debts:['Debts','Долги','Qarzlar'],n_accounts:['Accounts','Счета','Hisoblar'],n_contacts:['Contacts','Контакты','Kontaktlar'],n_staff:['Employees','Сотрудники','Ishchilar'],staffCount:['Employees','Сотрудников','Ishchilar soni'],staffPayroll:['Monthly payroll','Фонд зарплаты в месяц','Oylik ish haqi fondi'],staffAvg:['Average salary','Средняя зарплата','O‘rtacha maosh'],staffPay:['Pay salary','Выплатить зарплату','Maosh to‘lash'],n_reports:['Reports','Отчёты','Hisobotlar'],n_settings:['Settings','Настройки','Sozlamalar'],
-greeting:['Good morning, Zokir','Доброе утро, Зокир','Xayrli tong, Zokir'],accountsTitle:['Accounts and wallets','Счета и кошельки','Hisoblar va hamyonlar'],todayLong:['Monday, 23 November 2026','Понедельник, 23 ноября 2026','Dushanba, 23-noyabr, 2026'],debtsSub:['Track money lent and borrowed','Учёт выданных и взятых в долг денег','Berilgan va olingan qarzlar hisobi'],allBiz:['All businesses','Все бизнесы','Barcha bizneslar'],businesses:['Businesses','Бизнесы','Bizneslar'],roleOwner:['Owner','Владелец','Egasi'],newEntry:['New entry','Новая запись','Yangi yozuv'],
+greeting:['Good morning, {n}','Доброе утро, {n}','Xayrli tong, {n}'],accountsTitle:['Accounts and wallets','Счета и кошельки','Hisoblar va hamyonlar'],todayLong:['Monday, 23 November 2026','Понедельник, 23 ноября 2026','Dushanba, 23-noyabr, 2026'],debtsSub:['Track money lent and borrowed','Учёт выданных и взятых в долг денег','Berilgan va olingan qarzlar hisobi'],allBiz:['All businesses','Все бизнесы','Barcha bizneslar'],businesses:['Businesses','Бизнесы','Bizneslar'],roleOwner:['Owner','Владелец','Egasi'],newEntry:['New entry','Новая запись','Yangi yozuv'],
 totalBalance:['Total balance · {n} accounts','Общий баланс · счетов: {n}','Umumiy balans · {n} ta hisob'],cashU:['Cash (UZS)','Наличные (UZS)','Naqd (UZS)'],bankU:['Bank & cards (UZS)','Банк и карты (UZS)','Bank va kartalar (UZS)'],heldUsd:['Held in USD','В долларах','Dollarda'],rate:['Rate','Курс','Kurs'],
 netProfitMonth:['Net profit · November','Чистая прибыль · ноябрь','Sof foyda · noyabr'],vsOct:['vs Oct','к окт.','okt.ga nisbatan'],profitMargin:['Profit margin','Рентабельность','Rentabellik'],october:['October','Октябрь','Oktabr'],
 incomeMonth:['Income this month','Доходы за месяц','Shu oy daromadi'],expMonth:['Expenses this month','Расходы за месяц','Shu oy xarajati'],vsOctober:['vs October','к октябрю','oktabrga nisbatan'],vsOctLower:['vs October · lower','к октябрю · меньше','oktabrga nisbatan · kamroq'],owedToMe:['Owed to me','Мне должны','Menga qarzdorlar'],iOwe:['I owe','Я должен','Mening qarzlarim'],overdueV:['Overdue {v}','Просрочено {v}','Muddati o‘tgan {v}'],debtors:['{n} debtors','Должников: {n}','{n} ta qarzdor'],creditors:['{n} creditors','Кредиторов: {n}','{n} ta kreditor'],
@@ -1035,17 +1151,40 @@ const CONTACTS=[
  {name:'Gulnora Ergasheva',type:'Supplier',phone:'+998 91 404 50 60',txn:5,last:'2026-09-08'},
  {name:'Bekzod Nazarov',type:'Partner',phone:'+998 90 555 21 21',txn:4,last:'2026-07-15'},
  {name:'Akmal Rashidov',type:'Partner',phone:'+998 94 610 77 88',txn:7,last:'2026-10-25'}];
-const USERS=[{name:'Zokir Rahimov',role:'Owner',access:'Full access · all businesses'},{name:'Nodira Saidova',role:'Accountant',access:'Entries, debts & reports · no settings'},{name:'Otabek Yuldashev',role:'Cashier',access:'Milliy only · add income & expenses'}];
+const USERS=[{id:'zokir',name:'Zokir Rahimov',login:'zokir',role:'Admin',biz:null,perm:{view:1,add:1,edit:1,del:1}},
+ {id:'sardor',name:'Sardor Karimov',login:'sardor.cosmos',role:'Director',biz:'moda',perm:{view:1,add:1,edit:1,del:0}},
+ {id:'rustam',name:'Rustam Nazarov',login:'rustam.abramov',role:'Director',biz:'ombor',perm:{view:1,add:1,edit:1,del:0}},
+ {id:'dilnoza',name:'Dilnoza Yusupova',login:'dilnoza.milliy',role:'Director',biz:'cafe',perm:{view:1,add:1,edit:0,del:0}}];
+const UHUE={zokir:160,sardor:250,rustam:30,dilnoza:330};
+const BIZ_DIR={moda:'sardor',ombor:'rustam',cafe:'dilnoza'};
+const BY_ADMIN=['t2','t17','t26','t28'];
+TXS.forEach((t,i)=>{t.by=BY_ADMIN.includes(t.id)?'zokir':BIZ_DIR[t.biz];t.time=String(9+(i*7)%10).padStart(2,'0')+':'+String((i*17+5)%60).padStart(2,'0');});
+const shortN=n=>{const p=n.trim().split(/\s+/);return p[0]+(p[1]?' '+p[1][0]+'.':'');};
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');};
+const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let p='';for(let i=0;i<8;i++)p+=c.charAt(Math.floor(Math.random()*c.length));return p;};
+const toLogin=n=>n.trim().toLowerCase().replace(/[‘’'`]/g,'').split(/\s+/).join('.').replace(/[^a-z0-9.]/g,'');
+const LOG0=[
+ {id:'l1',who:'zokir',act:'perm',n:'Dilnoza Yusupova',when:'2026-11-23 18:20'},
+ {id:'l2',who:'sardor',act:'edit',title:'Daily sales — Cosmos',biz:'moda',from:6480000,to:6840000,cur:'UZS',when:'2026-11-23 17:55'},
+ {id:'l3',who:'dilnoza',act:'add_in',title:'Café revenue',biz:'cafe',amt:2150000,cur:'UZS',when:'2026-11-23 16:10'},
+ {id:'l4',who:'zokir',act:'add_out',title:'Fabric & stock — Orient Textile',biz:'moda',amt:12400000,cur:'UZS',when:'2026-11-23 11:30'},
+ {id:'l5',who:'sardor',act:'add_in',title:'Daily sales — Cosmos',biz:'moda',amt:6480000,cur:'UZS',when:'2026-11-23 10:42'},
+ {id:'l6',who:'rustam',act:'debt',title:'Dilnoza Trade LLC',biz:'ombor',amt:5000000,cur:'UZS',when:'2026-11-22 15:05'},
+ {id:'l7',who:'rustam',act:'add_in',title:'Wholesale order — Dilnoza Trade LLC',biz:'ombor',amt:18600000,cur:'UZS',when:'2026-11-22 12:20'},
+ {id:'l8',who:'dilnoza',act:'del',title:'Coffee beans & milk',biz:'cafe',amt:1680000,cur:'UZS',when:'2026-11-22 09:15'},
+ {id:'l9',who:'dilnoza',act:'salary',title:'Otabek Yuldashev',biz:'cafe',amt:4000000,cur:'UZS',when:'2026-11-21 18:00'},
+ {id:'l10',who:'sardor',act:'add_out',title:'Instagram ads',biz:'moda',amt:950000,cur:'UZS',when:'2026-11-21 14:30'},
+ {id:'l11',who:'zokir',act:'pw',n:'Rustam Nazarov',when:'2026-11-21 09:00'}];
 const seg=on=>({bg:on?'var(--surface)':'transparent',fg:on?'var(--ink)':'var(--muted)',sh:on?'0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)':'none'});
 const chip=(on,c)=>{c=c||'var(--primary)';return {bg:on?'color-mix(in oklch, '+c+' 13%, var(--surface))':'var(--fill)',fg:on?c:'var(--ink)',bd:on?c:'transparent'}};
 const EMP={moda:[{id:'e1',name:'Dilshod Ergashev',role:'sales',sal:6500000},{id:'e2',name:'Zarina Qodirova',role:'seller',sal:4200000},{id:'e3',name:'Kamola Usmonova',role:'tailor',sal:4800000},{id:'e4',name:'Shahzoda Rasulova',role:'seller',sal:4200000}],ombor:[{id:'e5',name:'Sherzod Mirzayev',role:'whman',sal:6000000},{id:'e6',name:'Botir Xolmatov',role:'loader',sal:3800000},{id:'e7',name:'Ulugbek Tursunov',role:'driver',sal:4500000}],cafe:[{id:'e8',name:'Otabek Yuldashev',role:'cashier',sal:4000000},{id:'e9',name:'Nigora Abdullayeva',role:'cook',sal:5500000},{id:'e10',name:'Javohir Sobirov',role:'barista',sal:4200000}]};
 Object.assign(S,{employee:['Employee','Сотрудник','Xodim'],salaryOne:['Salary','Зарплата','Maosh'],advance:['Advance','Аванс','Avans'],perMonth:['{v} / mo','{v} / мес','{v} / oy'],pickEmp:['Choose who receives the payment','Выберите, кому выдаётся выплата','To‘lov kimga berilishini tanlang'],empPicked:['{k} for {n} · amount filled from salary','{k} для {n} · сумма подставлена из оклада','{n} uchun {k} · summa maoshdan olindi'],
 er_sales:['Sales manager','Менеджер по продажам','Savdo menejeri'],er_seller:['Seller','Продавец','Sotuvchi'],er_tailor:['Tailor','Портной','Tikuvchi'],er_whman:['Warehouse manager','Заведующий складом','Ombor mudiri'],er_loader:['Loader','Грузчик','Yuklovchi'],er_driver:['Driver','Водитель','Haydovchi'],er_cashier:['Cashier','Кассир','Kassir'],er_cook:['Cook','Повар','Oshpaz'],er_barista:['Barista','Бариста','Barista']});
 const payAmt=(e,k)=>k==='advance'?Math.round(e.sal*0.4/100000)*100000:e.sal;
-const PAGES={dash:'space_dashboard',in:'south_west',out:'north_east',debts:'handshake',accounts:'account_balance_wallet',staff:'badge',contacts:'group',reports:'bar_chart',settings:'settings'};
+const PAGES={dash:'space_dashboard',in:'south_west',out:'north_east',debts:'handshake',accounts:'account_balance_wallet',staff:'badge',contacts:'group',reports:'bar_chart',log:'history',settings:'settings'};
 
 class Component extends DCLogic {
-  state={page:'dash',stBiz:'all',themeOverride:null,langOverride:null,cur:'UZS',months:12,w:window.innerWidth,txs:TXS,debts:DEBTS,accounts:ACCS,transfers:TRF,recurring:REC,rate:12650,rateInput:'12 650',modal:null,form:null,tf:null,pay:null,debtTab:'recv',debtStatus:'all',debtQ:'',debtId:null,fl:{in:{q:'',range:'month',cat:'all',biz:'all'},out:{q:'',range:'month',cat:'all',biz:'all'}},period:'month',ctType:'all',toast:null};
+  state={page:'dash',stBiz:'all',me:'zokir',users:USERS,log:LOG0,logWho:'all',uf:null,themeOverride:null,langOverride:null,cur:'UZS',months:12,w:window.innerWidth,txs:TXS,debts:DEBTS,accounts:ACCS,transfers:TRF,recurring:REC,rate:12650,rateInput:'12 650',modal:null,form:null,tf:null,pay:null,debtTab:'recv',debtStatus:'all',debtQ:'',debtId:null,fl:{in:{q:'',range:'month',cat:'all',biz:'all'},out:{q:'',range:'month',cat:'all',biz:'all'}},period:'month',ctType:'all',toast:null};
   scrollRef=React.createRef();
   componentDidMount(){this._r=()=>this.setState({w:window.innerWidth});window.addEventListener('resize',this._r);this.syncSel();}
   syncSel(){requestAnimationFrame(()=>document.querySelectorAll('select[data-val]').forEach(el=>{if(el.value!==el.dataset.val)el.value=el.dataset.val;}));}
@@ -1058,13 +1197,23 @@ class Component extends DCLogic {
   num(v){return parseInt(String(v).replace(/\D/g,''))||0}
   fmtIn(v){const n=this.num(v);return n?sp(n):''}
   openAdd(type){const acc=this.state.accounts.find(a=>a.cur==='UZS').id;this.setState({modal:'add',form:{type,amt:'',cur:'UZS',cat:type==='out'?'purchases':'sales',biz:'moda',acc,date:TODAY,note:'',att:false,dir:'recv',person:'',phone:'',due:'2026-12-23',emp:null,payKind:'salary'}});}
+  addLog(e){this.setState(s=>({log:[{id:'l'+Date.now(),when:TODAY+' '+nowHM(),who:s.me,...e},...s.log]}));}
+  user(id){return this.state.users.find(u=>u.id===id)||{name:'—',id}}
+  openUser(){this.setState({modal:'user',uf:{name:'',login:'',pw:genPw(),biz:'moda',touched:false}});}
+  setU(p){this.setState(s=>({uf:{...s.uf,...p}}))}
+  saveUser(){const f=this.state.uf,name=f.name.trim(),login=(f.login||toLogin(name)).trim();if(!name||!login)return;
+    const u={id:'u'+Date.now(),name,login,role:'Director',biz:f.biz,perm:{view:1,add:1,edit:0,del:0}};
+    this.setState(s=>({users:[...s.users,u],modal:null}));this.addLog({act:'user',n:name});this.toast(fm('t_userMade',{n:name,l:login,p:f.pw}));}
+  resetPw(u){const p=genPw();this.addLog({act:'pw',n:u.name});this.toast(fm('t_pwReset',{n:u.name,p}));}
+  togglePerm(u,k){this.setState(s=>({users:s.users.map(x=>x.id===u.id?{...x,perm:{...x.perm,[k]:x.perm[k]?0:1}}:x)}));this.addLog({act:'perm',n:u.name});this.toast(fm('t_permSaved',{n:u.name}));}
   setF(p){this.setState(s=>({form:{...s.form,...p}}))}
   saveAdd(){const f=this.state.form,amt=this.num(f.amt);if(!amt)return;const v=sp(amt)+' '+f.cur;
     if(f.type==='debt'){const d={id:'d'+Date.now(),dir:f.dir,name:f.person||tt('newContact'),phone:f.phone||'—',type:f.dir==='recv'?'Client':'Supplier',amt,cur:f.cur,given:f.date,due:f.due,note:f.note,hist:[]};
-      this.setState(s=>({debts:[d,...s.debts],modal:null,debtTab:f.dir}));this.toast(fm('t_debtRec',{v}));return;}
+      this.setState(s=>({debts:[d,...s.debts],modal:null,debtTab:f.dir}));this.addLog({act:'debtnew',title:d.name,biz:f.biz,amt,cur:f.cur});this.toast(fm('t_debtRec',{v}));return;}
     const emp=f.type==='out'&&f.cat==='salaries'?EMP[f.biz].find(x=>x.id===f.emp):null;if(f.type==='out'&&f.cat==='salaries'&&!emp)return;
-    const t={id:'t'+Date.now(),type:f.type,date:f.date,emp:emp?emp.id:null,title:f.note||(emp?tt(f.payKind==='advance'?'advance':'salaryOne')+' — '+emp.name:catName(f.cat)+' — '+BIZ[f.biz].name),cat:f.cat,biz:f.biz,acc:f.acc,amt,cur:f.cur,att:f.att};
+    const t={id:'t'+Date.now(),type:f.type,date:f.date,emp:emp?emp.id:null,title:f.note||(emp?tt(f.payKind==='advance'?'advance':'salaryOne')+' — '+emp.name:catName(f.cat)+' — '+BIZ[f.biz].name),cat:f.cat,biz:f.biz,acc:f.acc,amt,cur:f.cur,att:f.att,by:this.state.me,time:nowHM()};
     this.setState(s=>({txs:[t,...s.txs],modal:null,accounts:s.accounts.map(a=>a.id===f.acc?{...a,bal:a.bal+(f.type==='in'?amt:-amt)}:a)}));
+    this.addLog({act:emp?'salary':f.type==='in'?'add_in':'add_out',title:emp?emp.name:t.title,biz:f.biz,amt,cur:f.cur});
     this.toast(fm(f.type==='in'?'t_incSaved':'t_expSaved',{v,a:tx(this.acc(f.acc).name)}));}
   openTransfer(ex){this.setState({modal:'transfer',tf:{from:ex?'bank':'cash1',to:ex?'visa':'bank',amt:'',rate:sp(this.state.rate)}});}
   setT(p){this.setState(s=>({tf:{...s.tf,...p}}))}
@@ -1078,7 +1227,7 @@ class Component extends DCLogic {
   openPay(id){const d=this.state.debts.find(x=>x.id===id),v=this.dv(d);this.setState({modal:'pay',pay:{id,amt:sp(v.rem),acc:this.state.accounts.find(a=>a.cur===d.cur).id}});}
   addHist(id,h,accDelta){this.setState(s=>({debts:s.debts.map(d=>d.id===id?{...d,hist:[...d.hist,h]}:d),accounts:accDelta?s.accounts.map(a=>a.id===accDelta.id?{...a,bal:a.bal+accDelta.v}:a):s.accounts}));}
   savePay(){const p=this.state.pay,d=this.state.debts.find(x=>x.id===p.id),v=this.dv(d),amt=Math.min(this.num(p.amt),v.rem);if(!amt)return;
-    this.addHist(d.id,{kind:'pay',date:TODAY,amt,acc:p.acc},{id:p.acc,v:d.dir==='recv'?amt:-amt});this.setState({modal:null});
+    this.addHist(d.id,{kind:'pay',date:TODAY,amt,acc:p.acc},{id:p.acc,v:d.dir==='recv'?amt:-amt});this.setState({modal:null});this.addLog({act:'debt',title:d.name,amt,cur:d.cur});
     this.toast(fm('t_payRec',{v:sp(amt)+' '+d.cur})+(amt===v.rem?tt('t_settled'):''));}
   markPaid(id){const d=this.state.debts.find(x=>x.id===id),v=this.dv(d);if(!v.rem)return;const acc=this.state.accounts.find(a=>a.cur===d.cur).id;
     this.addHist(id,{kind:'pay',date:TODAY,amt:v.rem,acc,note:'Marked as paid'},{id:acc,v:d.dir==='recv'?v.rem:-v.rem});this.toast(fm('t_markedPaid',{n:d.name}));}
@@ -1093,8 +1242,8 @@ class Component extends DCLogic {
       stLabel:tt('st_'+v.st),stColor:ST[0],stBg:ST[1],dueStr:dLong(d.due),dueNote,dueColor,open:v.rem>0,actOp:v.rem>0?1:.35,actPe:v.rem>0?'auto':'none',
       onOpen:()=>{this.setState({debtId:d.id});if(this.scrollRef.current)this.scrollRef.current.scrollTop=0;},
       onPay:e=>{e&&e.stopPropagation();this.openPay(d.id)},onRemind:e=>{e&&e.stopPropagation();this.remind(d.id)},onPaid:e=>{e&&e.stopPropagation();this.markPaid(d.id)}};}
-  txView(t){const inc=t.type==='in',a=this.acc(t.acc),cn=catName(t.cat),an=a?tx(a.name):'';
-    return {...t,title:tx(t.title),catName:cn,catColor:hc(CH[t.cat]),bizName:BIZ[t.biz].name,accName:an,meta:cn+' · '+BIZ[t.biz].name+' · '+an,
+  txView(t){const inc=t.type==='in',a=this.acc(t.acc),cn=catName(t.cat),an=a?tx(a.name):'',bs=shortN(this.user(t.by).name);
+    return {...t,title:tx(t.title),catName:cn,catColor:hc(CH[t.cat]),bizName:BIZ[t.biz].name,accName:an,meta:bs+' · '+cn+' · '+BIZ[t.biz].name,byLine:bs+(t.time?' · '+t.time:''),
       amtStr:(inc?'+':'−')+sp(t.amt)+NB+t.cur,color:inc?'var(--income)':'var(--expense)',iconBg:inc?'var(--income-bg)':'var(--expense-bg)',icon:inc?'south_west':'north_east',dateStr:dShort(t.date),attOp:t.att?1:0};}
 
   renderVals(){
@@ -1109,7 +1258,7 @@ class Component extends DCLogic {
     const debtsCount=s.debts.filter(d=>this.dv(d).st==='overdue').length;
     const nav=Object.keys(PAGES).map(k=>{const on=page===k;return {label:tt('n_'+k),icon:PAGES[k],go:()=>this.go(k),bg:on?'var(--side-active)':'transparent',fg:'var(--side-ink)',fw:on?600:500,badge:k==='debts'&&debtsCount?String(debtsCount):''};});
     const bizList=Object.keys(BIZ).map(k=>({name:BIZ[k].name,sub:tx(BIZ[k].sub),color:hc(BIZ[k].hue)}));
-    let pageTitle=page==='dash'?(mobile?tt('n_dash'):tt('greeting')):page==='accounts'?tt('accountsTitle'):tt('n_'+page);
+    let pageTitle=page==='dash'?(mobile?tt('n_dash'):fm('greeting',{n:this.user(s.me).name.split(' ')[0]})):page==='accounts'?tt('accountsTitle'):tt('n_'+page);
     const uzs=s.accounts.filter(a=>a.cur==='UZS').reduce((a,b)=>a+b.bal,0),usd=s.accounts.filter(a=>a.cur==='USD').reduce((a,b)=>a+b.bal,0);
     const cashU=s.accounts.filter(a=>a.kind==='Cash'&&a.cur==='UZS').reduce((a,b)=>a+b.bal,0);
     const total=uzs+usd*rate;
@@ -1182,7 +1331,23 @@ class Component extends DCLogic {
     const ctChips=['all','Client','Supplier','Partner'].map(k=>({label:tt('ct_'+k),onClick:()=>this.setState({ctType:k}),...seg(s.ctType===k)}));
     const contacts=CONTACTS.filter(c=>s.ctType==='all'||c.type===s.ctType).map(c=>{const ds=s.debts.filter(d=>d.name===c.name);let b=0;ds.forEach(d=>{const v=this.dv(d);b+=(d.dir==='recv'?1:-1)*this.toUzs(v.rem,d.cur);});
       return {...c,type:tt('ty_'+c.type),initials:ini(c.name),txn:fm('txns',{n:c.txn,d:dShort(c.last)}),bal:b===0?'0 UZS':(b>0?'+':'−')+sp(b)+NB+'UZS',balColor:b>0?'var(--income)':b<0?'var(--expense)':'var(--muted)',balNote:b>0?tt('owesYou'):b<0?tt('youOwe'):tt('settled'),onClick:()=>{if(ds[0])this.go('debts',{debtTab:ds[0].dir,debtId:ds[0].id});}};});
-    const users=USERS.map(u=>({name:u.name,access:tx(u.access),role:tt('role_'+u.role),initials:ini(u.name),bg:u.role==='Owner'?'var(--primary-bg)':u.role==='Accountant'?'var(--info-bg)':'var(--amber-bg)',fg:u.role==='Owner'?'var(--primary)':u.role==='Accountant'?'var(--info)':'var(--amber)'}));
+    const me=this.user(s.me),isAdmin=me.role==='Admin';
+    const uView=u=>({initials:ini(u.name),avBg:'color-mix(in oklch, '+hc(UHUE[u.id]||200)+' 18%, var(--surface))',avFg:hc(UHUE[u.id]||200)});
+    const whenStr=w=>{const d=w.slice(0,10),h=w.slice(11);const n=dd(d,TODAY);return (n===0?tt('lg_today'):n===1?tt('lg_yest'):dShort(d))+', '+h;};
+    const logChips=[{id:'all',label:tt('ct_all')},...s.users.map(u=>({id:u.id,label:shortN(u.name)}))].map(o=>({label:o.label,onClick:()=>this.setState({logWho:o.id}),...seg(s.logWho===o.id)}));
+    const logItems=s.log.filter(e=>s.logWho==='all'||e.who===s.logWho).map(e=>{const u=this.user(e.who);
+      const money=e.act==='edit'?sp(e.from)+' → '+sp(e.to)+NB+(e.cur||'UZS'):e.amt?((e.act==='add_in'?'+':e.act==='add_out'||e.act==='salary'?'−':'')+sp(e.amt)+NB+(e.cur||'UZS')):'';
+      return {...uView(u),name:u.name,action:e.n?fm('la_'+e.act,{n:e.n}):tt('la_'+e.act),target:e.title?tx(e.title):'',biz:e.biz?BIZ[e.biz].name:'',bizColor:e.biz?hc(BIZ[e.biz].hue):'transparent',when:whenStr(e.when),
+        amt:money,amtColor:e.act==='add_in'?'var(--income)':e.act==='del'?'var(--muted)':e.act==='edit'?'var(--amber)':'var(--expense)',amtDeco:e.act==='del'?'line-through':'none'};});
+    const meChips=s.users.map(u=>({label:shortN(u.name)+' · '+tt('role_'+u.role),onClick:()=>this.setState({me:u.id,logWho:'all'}),...seg(s.me===u.id)}));
+    const users=s.users.map(u=>{const adm=u.role==='Admin';return {...uView(u),name:u.name,login:u.login,bizName:adm?tt('allBiz'):BIZ[u.biz].name,bizColor:adm?'var(--primary)':hc(BIZ[u.biz].hue),
+      role:tt('role_'+u.role),roleBg:adm?'var(--primary-bg)':'var(--info-bg)',roleFg:adm?'var(--primary)':'var(--info)',full:adm,hasPerms:!adm,fullText:tt('fullAccess'),
+      perms:['view','add','edit','del'].map(k=>{const on=!!u.perm[k];return {label:tt('pm_'+k),icon:on?'check':'close',bg:on?'var(--income-bg)':'var(--surface)',fg:on?'var(--income)':'var(--faint)',bd:on?'var(--income)':'var(--line)',onClick:()=>this.togglePerm(u,k)};}),
+      onReset:()=>this.resetPw(u)};});
+    let U={};
+    if(s.modal==='user'&&s.uf){const f=s.uf,login=f.touched?f.login:toLogin(f.name);
+      U={name:f.name,onName:e=>this.setU({name:e.target.value}),login,onLogin:e=>this.setU({login:e.target.value,touched:true}),pw:f.pw,regen:()=>this.setU({pw:genPw()}),
+        bizChips:Object.keys(BIZ).map(k=>({label:BIZ[k].name,...chip(f.biz===k),onClick:()=>this.setU({biz:k})})),saveOp:f.name.trim()&&login?1:.45,onSave:()=>this.saveUser()};}
     let F={},Tm={},Pm={};
     if(s.modal==='add'&&s.form){const f=s.form,ty=f.type;const col=ty==='in'?'var(--income)':ty==='out'?'var(--expense)':'var(--primary)';
       F={color:col,amt:f.amt,onAmt:e=>this.setF({amt:this.fmtIn(e.target.value)}),isDebt:ty==='debt',isTx:ty!=='debt',
@@ -1210,18 +1375,18 @@ class Component extends DCLogic {
         quick:[[tt('fullAmt'),v.rem],[tt('half'),Math.round(v.rem/2)],['25%',Math.round(v.rem/4)]].map(([l,n])=>({label:l,onClick:()=>this.setState(st=>({pay:{...st.pay,amt:sp(n)}}))})),
         accLabel:d.dir==='recv'?tt('receivedInto'):tt('paidFrom'),accChips:s.accounts.filter(a=>a.cur===d.cur).map(a=>({label:tx(a.name),...chip(p.acc===a.id),onClick:()=>this.setState(st=>({pay:{...st.pay,acc:a.id}}))})),onSave:()=>this.savePay()};}
     const fabOpts=[{label:tt('incomeOne'),sub:tt('fab_in'),icon:'south_west',color:'var(--income)',bg:'var(--income-bg)',onClick:()=>this.openAdd('in')},{label:tt('expenseOne'),sub:tt('fab_out'),icon:'north_east',color:'var(--expense)',bg:'var(--expense-bg)',onClick:()=>this.openAdd('out')},{label:tt('debtOne'),sub:tt('fab_debt'),icon:'handshake',color:'var(--primary)',bg:'var(--primary-bg)',onClick:()=>this.openAdd('debt')}];
-    const moreOpts=['in','out','accounts','reports','staff','contacts','settings'].map(k=>({label:tt('n_'+k),icon:PAGES[k],go:()=>this.go(k)}));
+    const moreOpts=['in','out','accounts','reports','staff','contacts','log','settings'].map(k=>({label:tt('n_'+k),icon:PAGES[k],go:()=>this.go(k)}));
     const bnav=[['dash','home','space_dashboard'],['debts','n_debts','handshake'],[null,'',''],['accounts','wallets','account_balance_wallet'],['more','more','menu']];
-    const inMore=['in','out','reports','staff','contacts','settings'].includes(page);
+    const inMore=['in','out','reports','staff','contacts','log','settings'].includes(page);
     const bottomNav=bnav.map(([k,l,ic])=>{const on=k==='more'?inMore:page===k;return {label:l?tt(l):'',icon:ic,fg:on?'var(--primary)':'var(--muted)',op:k?1:0,go:k==='more'?()=>this.setState({modal:'more'}):k?()=>this.go(k):()=>{}};});
     const sheet=mobile;
     return {
       t,langOpts,lang:LG,
-      mobile,desktop,theme,accent,device:device==='mobile'?'mobile':'auto',nav,bizList,pageTitle,pageSub:page==='dash'?tt('todayLong'):page==='debts'?tt('debtsSub'):page==='reports'?pfull:tt('allBiz'),
+      mobile,desktop,theme,accent,device:device==='mobile'?'mobile':'auto',nav,bizList,pageTitle,pageSub:page==='log'?tt('logSub'):page==='dash'?tt('todayLong'):page==='debts'?tt('debtsSub'):page==='reports'?pfull:tt('allBiz'),
       headPad:mobile?'54px 18px 8px':'26px 32px 8px',titleSize:mobile?'28px':'30px',padPage:mobile?'8px 16px 28px':'14px 32px 48px',cardPad:mobile?'16px':'20px',cardPadL:mobile?'18px':'24px',heroSize:mobile?'38px':'46px',statSize:mobile?'19px':'25px',statMin:mobile?'150px':'220px',
       themeIcon:theme==='dark'?'light_mode':'dark_mode',toggleTheme:()=>this.setState({themeOverride:theme==='dark'?'light':'dark'}),
       scrollRef:this.scrollRef,goIn:()=>this.go('in'),goReports:()=>this.go('reports'),openFab:()=>this.setState({modal:'fab'}),openAddDebt:()=>this.openAdd('debt'),
-      isDash:page==='dash',isLedger,isOut:page==='out',isDebtList:page==='debts'&&!s.debtId,isDebtDetail:page==='debts'&&!!s.debtId,isAccounts:page==='accounts',isReports:page==='reports',isContacts:page==='contacts',isStaff:page==='staff',stChips,staff,staffKpis,isSettings:page==='settings',
+      isDash:page==='dash',isLedger,isOut:page==='out',isDebtList:page==='debts'&&!s.debtId,isDebtDetail:page==='debts'&&!!s.debtId,isAccounts:page==='accounts',isReports:page==='reports',isContacts:page==='contacts',isStaff:page==='staff',stChips,staff,staffKpis,isSettings:page==='settings',isLog:page==='log',logChips,logItems,logEmpty:logItems.length===0,me:{...uView(me),name:me.name,role:tt('role_'+me.role)},isAdmin,notAdmin:!isAdmin,meChips,openUser:()=>this.openUser(),U,
       cu,cur:s.cur,totalBalLbl:fm('totalBalance',{n:s.accounts.length}),totalStr:sp(cv(total)),balParts,netStr:sp(cv(net)),netPrevStr:sp(cv(netP)),netChange:pctCh(net,netP)+' '+tt('vsOct'),netMargin:(net/incM*100).toFixed(1)+'%',
       stats,flow,gridLines,monthOpts,upcoming,recent,bizRows,
       L:L||{},bizOpts,donutBg,donutTotal:sp(outTot),catBreak,recurring,
@@ -1231,7 +1396,7 @@ class Component extends DCLogic {
       exportPdf:()=>this.toast(fm('exporting',{p:pfull+'.pdf'})),exportXls:()=>this.toast(fm('exporting',{p:pfull+'.xlsx'})),
       ctChips,contacts,users,inCatList:CATS.in.map(k=>({name:catName(k)})),outCatList:CATS.out.map(k=>({name:catName(k)})),
       rateInput:s.rateInput,onRate:e=>{const v=this.fmtIn(e.target.value);this.setState({rateInput:v,rate:this.num(v)||s.rate});},
-      modalOpen:!!s.modal,isFab:s.modal==='fab',isMore:s.modal==='more',isAdd:s.modal==='add',isTransfer:s.modal==='transfer',isPay:s.modal==='pay',
+      modalOpen:!!s.modal,isFab:s.modal==='fab',isMore:s.modal==='more',isAdd:s.modal==='add',isTransfer:s.modal==='transfer',isPay:s.modal==='pay',isUser:s.modal==='user',
       closeModal:()=>this.setState({modal:null}),stop:e=>e.stopPropagation(),overlayAlign:sheet?'flex-end':'center',overlayPad:sheet?'0':'24px',modalRadius:sheet?'28px 28px 0 0':'22px',modalW:s.modal==='fab'||s.modal==='more'?'440px':'560px',
       F,T:Tm,P:Pm,fabOpts,moreOpts,bottomNav,toast:s.toast,toastBottom:mobile?'96px':'28px'
     };
